@@ -30,7 +30,7 @@ export default function ImagesComponents({
             src={item.src}
             alt={item.alt}
             onClick={() => handleSelectPhoto(item.src)}
-            className={`${selectedPhoto === item.src ? "opacity-100" : "opacity-50"} w-full h-auto aspect-[3/4]  object-cover cursor-pointer hover:opacity-90 transition-opacity duration-300  ease-in-out `}
+            className={`${selectedPhoto === item.src ? "opacity-100" : "opacity-50"} ${productDetails.inStock === false ? "grayscale" : ""} w-full h-auto aspect-[3/4]  object-cover cursor-pointer hover:opacity-90 transition-opacity duration-300  ease-in-out `}
           />
         ))}
       </div>
@@ -42,7 +42,7 @@ export default function ImagesComponents({
             productDetails?.allImages.find((item) => item.src === selectedPhoto)
               ?.alt
           }
-          className="w-full  h-auto aspect-[3/4] object-cover"
+          className={`w-full  h-auto aspect-[3/4] object-cover ${productDetails.inStock === false ? "grayscale" : ""}`}
         />
       </div>
 

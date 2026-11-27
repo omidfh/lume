@@ -2,7 +2,7 @@ interface ProductCountAndMoreItems {
   shownCount: number;
   mockDataLength: number;
   progress: number;
-  handleShowMoreProduct: (count: number) => void;
+  handleShowMoreProduct: () => void;
 }
 
 export default function ProductCountAndMore({
@@ -22,7 +22,7 @@ export default function ProductCountAndMore({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress)}
-        className=" h-[3px]  w-full bg-border"
+        className=" h-[3px] w-full bg-border"
       >
         <div
           className="h-full bg-main transition-[width] duration-300"
@@ -32,7 +32,7 @@ export default function ProductCountAndMore({
       {shownCount < mockDataLength && (
         <div className="flex w-full justify-center">
           <button
-            onClick={() => handleShowMoreProduct(8)}
+            onClick={() => handleShowMoreProduct()}
             className=" uppercase cursor-pointer w-[80%]  border border-main px-4 py-3  tracking-[0.2rem] text-sm  font-light"
           >
             Load More

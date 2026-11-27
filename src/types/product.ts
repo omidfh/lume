@@ -21,6 +21,7 @@ export type Prices = string[];
 
 export interface Product {
   id: string;
+  inStock: boolean;
   slug: string;
   isFavorite: boolean;
   name: string;

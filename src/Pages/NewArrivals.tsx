@@ -1,28 +1,39 @@
 import BreadCrumb from "../components/BreadCrumb";
 import CollectionHeader from "../components/Collection/CollectionHeader";
 import SortAndView from "../components/Collection/SortAndView";
-import { mockData } from "../fakeData/data";
 import ProductCard from "../components/ProductCard";
 import { useState, useMemo } from "react";
 import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
+import { useGetNewArrivals } from "../hooks/useGetNewArrivals";
+import Loading from "../components/Loading";
+import DataError from "../components/DataError";
 
 export default function NewArrivals() {
   const [activeCols, setActiveCols] = useState(4);
-  const [productAmountShow, setProductAmountShow] = useState(8);
-  const newData = mockData.filter((item) => item.isNew);
 
-  const visibleProducts = newData.slice(0, productAmountShow);
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetNewArrivals(8);
+
+  const visibleProducts = data?.pages.flatMap((page) => page.data) ?? [];
   const shownCount = visibleProducts.length;
+  const totalCount = data?.pages[0]?.allItemsLength ?? 0;
 
-  function handleShowMoreProduct(amount: number) {
-    if (productAmountShow + amount >= newData.length) {
-      setProductAmountShow(newData.length);
+  function handleShowMoreProduct() {
+    if (!hasNextPage) {
+      return;
     } else {
-      setProductAmountShow((productCount) => productCount + amount);
+      fetchNextPage();
     }
   }
 
-  const progress = newData.length > 0 ? (shownCount / newData.length) * 100 : 0;
+  const progress = totalCount > 0 ? (shownCount / totalCount) * 100 : 0;
 
   // useMemo computes the tile array whenever activeCols changes
   const productViewTile = useMemo(
@@ -44,6 +55,21 @@ export default function NewArrivals() {
   );
 
   const { pathname } = window.location;
+
+  if (isPending) {
+    return <Loading message="Loading New Arrivals" />;
+  }
+
+  if (isError) {
+    return (
+      <DataError
+        message={
+          error.message ||
+          "There is an error with getting the newest product list please refresh the page or try again later"
+        }
+      />
+    );
+  }
   return (
     <>
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">
@@ -68,12 +94,16 @@ export default function NewArrivals() {
           </div>
         </div>
 
-        <ProductCountAndMore
-          progress={progress}
-          shownCount={shownCount}
-          mockDataLength={newData.length}
-          handleShowMoreProduct={handleShowMoreProduct}
-        />
+        {isFetchingNextPage ? (
+          <Loading message="loading more products" />
+        ) : (
+          <ProductCountAndMore
+            progress={progress}
+            shownCount={shownCount}
+            mockDataLength={totalCount}
+            handleShowMoreProduct={handleShowMoreProduct}
+          />
+        )}
         <div className="h-8 flex md:hidden"></div>
       </div>
     </>

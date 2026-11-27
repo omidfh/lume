@@ -4,11 +4,33 @@ import Divider from "../components/Divider";
 import BagItem from "../components/BagComponents/BagItem";
 import TotalInfo from "../components/BagComponents/TotalInfo";
 import { useBag } from "../store/cartStore";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
 
 export default function Bag() {
   const { pathname } = window.location;
 
   const bagItems = useBag((state) => state.items);
+  const removeItemFunction = useBag((state) => state.removeItem);
+
+  useEffect(() => {
+    // Read the current store so a repeated effect does not remove items twice.
+    const unavailableItems = useBag
+      .getState()
+      .items.filter((item) =>
+        mockData.some(
+          (product) => product.id === item.id && product.inStock === false,
+        ),
+      );
+
+    if (unavailableItems.length === 0) return;
+
+    unavailableItems.forEach(removeItemFunction);
+    toast("Out-of-stock items were removed from your bag.", {
+      id: "bag-out-of-stock",
+      duration: 5000,
+    });
+  }, [bagItems, removeItemFunction]);
 
   const totalPrice = bagItems.reduce((acc, item) => {
     const product = mockData.find((mockItem) => mockItem.id === item.id);
@@ -18,38 +40,43 @@ export default function Bag() {
   if (!bagItems) return;
 
   return (
-    <div className="flex flex-col gap-4 text-main font-body tracking-[.2rem]">
-      <div className="flex justify-center">
-        <BreadCrumb path={pathname} />
-      </div>
-      {!bagItems.length ? (
-        <div className="flex justify-center items-center h-[60dvh]">
-          <p className=" uppercase text-center text-2xl md:text-[5rem] font-headline">
-            Your Bag Is Empty!
-          </p>
+    <>
+      <div className="flex flex-col gap-4 text-main font-body tracking-[.2rem]">
+        <div className="flex justify-center">
+          <BreadCrumb path={pathname} />
         </div>
-      ) : (
-        <>
-          <div className="flex justify-between items-center">
-            <p className=" uppercase text-2xl md:text-[5rem] font-headline">
-              YOUR Bag
-            </p>
-            <p className="font-body text-xs md:text-lg font-extralight uppercase tracking-[0.1rem] md:tracking-[0.2rem]">
-              {bagItems.length} items
+        {!bagItems.length ? (
+          <div className="flex justify-center items-center h-[60dvh]">
+            <p className=" uppercase text-center text-2xl md:text-[5rem] font-headline">
+              Your Bag Is Empty!
             </p>
           </div>
-          <Divider />
-          <div className="flex flex-col items-center md:flex-row gap-6">
-            <div className="flex flex-col gap-4 w-full">
-              {bagItems.map((item, i) => (
-                <BagItem itemData={item} key={i} />
-              ))}
+        ) : (
+          <>
+            <div className="flex justify-between items-center">
+              <p className=" uppercase text-2xl md:text-[5rem] font-headline">
+                YOUR Bag
+              </p>
+              <p className="font-body text-xs md:text-lg font-extralight uppercase tracking-[0.1rem] md:tracking-[0.2rem]">
+                {bagItems.length} items
+              </p>
             </div>
+            <Divider />
+            <div className="flex flex-col items-center md:flex-row gap-6">
+              <div className="flex flex-col gap-4 w-full">
+                {bagItems.map((item) => (
+                  <BagItem
+                    itemData={item}
+                    key={JSON.stringify([item.id, item.color, item.size])}
+                  />
+                ))}
+              </div>
 
-            <TotalInfo totalPrice={totalPrice} />
-          </div>
-        </>
-      )}
-    </div>
+              <TotalInfo totalPrice={totalPrice} />
+            </div>
+          </>
+        )}
+      </div>
+    </>
   );
 }

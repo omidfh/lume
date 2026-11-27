@@ -6,6 +6,7 @@ import FilterSize from "./FilterComponents/FilterSize";
 import PriceFilter from "./FilterComponents/PriceFilter";
 import { productSizes } from "../../tools/ProductSizes";
 import type { Prices } from "../../types/product";
+import React from "react";
 
 export default function FilterProduct({
   closeModal,
@@ -26,9 +27,10 @@ export default function FilterProduct({
   const filterData = [
     {
       title: "category",
-      component: categories.map((item) => (
+      component: categories.map((item, i) => (
         <FilterItems
           title={item}
+          key={i}
           quantity={mockData.filter((cat) => cat.category === item)}
         />
       )),
@@ -55,17 +57,17 @@ export default function FilterProduct({
 
   return (
     <div className="w-full backdrop-brightness-105  border border-border flex flex-col p-4 font-thin font-body tracking-[.1rem]">
-      <div className="flex justify-between border-b border-border pb-4 hidden md:flex">
+      <div className=" justify-between border-b border-border pb-4 hidden md:flex">
         <p className="uppercase">Filter</p>
         <button className="uppercase cursor-pointer">Clear ALL</button>
       </div>
-      {filterData.map((data) => (
-        <>
+      {filterData.map((data, i) => (
+        <React.Fragment key={i}>
           <CollapseDrawer mode={"filter"} name={data.title}>
             {data.component}
           </CollapseDrawer>
           <Divider width={80} />
-        </>
+        </React.Fragment>
       ))}
       <div className="flex md:hidden justify-between ">
         <button

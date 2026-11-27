@@ -3,11 +3,13 @@ import { AiOutlineClose } from "react-icons/ai";
 interface ModalComponentItems {
   children: React.ReactNode;
   close: (action: boolean) => void;
+  isFilter: boolean;
 }
 
 export default function ModalComponent({
   children,
   close,
+  isFilter,
 }: ModalComponentItems) {
   return (
     <div
@@ -16,7 +18,7 @@ export default function ModalComponent({
           close(false);
         }
       }}
-      className="fixed inset-0 z-50 flex md:hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 "
+      className={`fixed inset-0 z-50 flex ${isFilter && "md:hidden"} items-center justify-center bg-black/50 backdrop-blur-sm p-4 `}
     >
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto border border-border bg-bg2 p-6 text-main">
         <div className="flex flex-col gap-4 justify-center">

@@ -39,11 +39,17 @@ export default function ProductCard({
         <img
           src={data.image}
           alt={data.alt}
-          className="w-full h-auto aspect-[3/4] object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+          className={`${data.inStock === false ? "grayscale" : ""} w-full h-auto aspect-[3/4] object-cover transition-transform duration-300 ease-in-out hover:scale-105`}
         />
         {data.tag && (
           <p className="absolute md:top-2 left-2 bottom-2 text-[.5rem] md:text-[.8rem] px-2 py-1 bg-surface text-main h-fit tracking-wider uppercase">
             {data.tag}
+          </p>
+        )}
+
+        {!data.inStock && (
+          <p className="absolute top-[50%] text-center w-full  text-[1rem] md:text-[3rem] px-2 py-1 bg-surface text-main h-fit tracking-wider uppercase">
+            Out of Stock
           </p>
         )}
 

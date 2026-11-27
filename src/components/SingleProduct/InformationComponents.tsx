@@ -44,6 +44,7 @@ export default function InformationComponents({
   }
 
   function handleAddToBag() {
+    if (productDetails.inStock === false) return;
     const itemDataForBag = {
       id: productDetails.id,
       quantity: 1,
@@ -126,8 +127,9 @@ export default function InformationComponents({
       </div>
       <div className="flex gap-2 justify-between w-full">
         <button
+          disabled={productDetails.inStock === false}
           onClick={() => handleAddToBag()}
-          className="text-sm md:text-lg py-2 md:py-4 grow uppercase bg-surface2 text-main2 hover:bg-surface hover:text-main hover:border transition-all duration-150 ease-in-out cursor-pointer "
+          className={`cursor-pointer ${productDetails.inStock === false && "cursor-not-allowed hover:bg-surface2 hover:text-main2"} text-sm md:text-lg py-2 md:py-4 grow uppercase bg-surface2 text-main2 hover:bg-surface hover:text-main hover:border transition-all duration-150 ease-in-out  `}
         >
           Add to bag
         </button>

@@ -4,6 +4,7 @@ import type { Product } from "../types/product";
 export const mockData: Product[] = [
   {
     id: "p01",
+    inStock: false,
     isFavorite: false,
     slug: "grey-wool-overcoat",
     name: "Wool Overcoat",
@@ -57,6 +58,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p02",
+    inStock: true,
     isFavorite: false,
     slug: "beige-trench-coat",
     name: "Trench Coat",
@@ -110,6 +112,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p03",
+    inStock: true,
     isFavorite: false,
     slug: "ivory-ribbed-knit",
     name: "Oversized Ribbed Knit",
@@ -162,6 +165,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p04",
+    inStock: true,
     isFavorite: true,
     slug: "charcoal-wool-turtleneck",
     name: "Wool Turtleneck",
@@ -214,6 +218,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p05",
+    inStock: true,
     isFavorite: true,
     slug: "camel-belted-trench",
     name: "Belted Trench Coat",
@@ -267,6 +272,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p06",
+    inStock: true,
     isFavorite: false,
     slug: "ivory-tailored-suit",
     name: "Tailored Suit Set",
@@ -320,6 +326,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p07",
+    inStock: true,
     isFavorite: false,
     slug: "sand-quilted-puffer",
     name: "Quilted Puffer Jacket",
@@ -373,6 +380,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p08",
+    inStock: true,
     isFavorite: false,
     slug: "charcoal-ribbed-crew",
     name: "Ribbed Crew Sweater",
@@ -425,6 +433,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p09",
+    inStock: true,
     isFavorite: true,
     slug: "sculpted-silk-column-dress",
     name: "Sculpted Silk Column Dress",
@@ -478,6 +487,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p10",
+    inStock: true,
     isFavorite: false,
     slug: "relaxed-linen-shirt",
     name: "Relaxed Linen Shirt",
@@ -530,6 +540,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p11",
+    inStock: true,
     isFavorite: true,
     slug: "pleated-wide-leg-trousers",
     name: "Pleated Wide-Leg Trousers",
@@ -582,6 +593,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p12",
+    inStock: true,
     isFavorite: false,
     slug: "unstructured-wool-blazer",
     name: "Unstructured Wool Blazer",
@@ -635,6 +647,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p13",
+    inStock: true,
     isFavorite: true,
     slug: "longline-cashmere-cardigan",
     name: "Longline Cashmere Cardigan",
@@ -687,6 +700,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p16",
+    inStock: false,
     isFavorite: true,
     slug: "double-breasted-wool-coat",
     name: "Double-Breasted Wool Coat",
@@ -739,6 +753,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p17",
+    inStock: true,
     isFavorite: false,
     slug: "cotton-utility-overshirt",
     name: "Cotton Utility Overshirt",
@@ -791,6 +806,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p18",
+    inStock: true,
     isFavorite: false,
     slug: "ivory-ribbed-knit",
     name: "Oversized Ribbed Knit",
@@ -843,6 +859,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p19",
+    inStock: true,
     isFavorite: false,
     slug: "charcoal-wool-turtleneck",
     name: "Wool Turtleneck",
@@ -895,6 +912,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p20",
+    inStock: true,
     isFavorite: false,
     slug: "camel-belted-trench",
     name: "Belted Trench Coat",
@@ -948,6 +966,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p21",
+    inStock: true,
     isFavorite: false,
     slug: "ivory-tailored-suit",
     name: "Tailored Suit Set",

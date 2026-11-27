@@ -2,11 +2,13 @@ import BreadCrumb from "../components/BreadCrumb";
 import CollectionHeader from "../components/Collection/CollectionHeader";
 import SortAndView from "../components/Collection/SortAndView";
 import FilterProduct from "../components/Collection/FilterProduct";
-import { mockData } from "../fakeData/data";
 import ProductCard from "../components/ProductCard";
 import { useState, useMemo } from "react";
 import ModalComponent from "../components/ModalComponent";
 import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
+import Loading from "../components/Loading";
+import { useGetProducts } from "../hooks/useGetProducts";
+import DataError from "../components/DataError";
 
 export interface ProductTileView {
   value: number;
@@ -16,21 +18,30 @@ export interface ProductTileView {
 export default function Collection() {
   const [activeCols, setActiveCols] = useState(4);
   const [modalOpened, setModalOpened] = useState(false);
-  const [productAmountShow, setProductAmountShow] = useState(8);
 
-  const visibleProducts = mockData.slice(0, productAmountShow);
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetProducts(8);
+
+  const visibleProducts = data?.pages.flatMap((page) => page.data) ?? [];
   const shownCount = visibleProducts.length;
+  const totalCount = data?.pages[0]?.allItemsLength ?? 0;
 
-  function handleShowMoreProduct(amount: number) {
-    if (productAmountShow + amount >= mockData.length) {
-      setProductAmountShow(mockData.length);
+  function handleShowMoreProduct() {
+    if (!hasNextPage) {
+      return;
     } else {
-      setProductAmountShow((productCount) => productCount + amount);
+      fetchNextPage();
     }
   }
 
-  const progress =
-    mockData.length > 0 ? (shownCount / mockData.length) * 100 : 0;
+  const progress = totalCount > 0 ? (shownCount / totalCount) * 100 : 0;
 
   function modalHandler(action: boolean): void {
     setModalOpened(action);
@@ -56,6 +67,21 @@ export default function Collection() {
   );
 
   const { pathname } = window.location;
+
+  if (isPending) {
+    return <Loading message="Loading the collection" />;
+  }
+
+  if (isError) {
+    return (
+      <DataError
+        message={
+          error.message ||
+          "There is an error with getting product list please refresh the page or try again later"
+        }
+      />
+    );
+  }
   return (
     <>
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">
@@ -83,15 +109,19 @@ export default function Collection() {
           </div>
         </div>
 
-        <ProductCountAndMore
-          progress={progress}
-          shownCount={shownCount}
-          mockDataLength={mockData.length}
-          handleShowMoreProduct={handleShowMoreProduct}
-        />
+        {isFetchingNextPage ? (
+          <Loading message="loading more products" />
+        ) : (
+          <ProductCountAndMore
+            progress={progress}
+            shownCount={shownCount}
+            mockDataLength={totalCount}
+            handleShowMoreProduct={handleShowMoreProduct}
+          />
+        )}
       </div>
       {modalOpened && (
-        <ModalComponent close={modalHandler}>
+        <ModalComponent close={modalHandler} isFilter={true}>
           <FilterProduct closeModal={modalHandler} />
         </ModalComponent>
       )}
