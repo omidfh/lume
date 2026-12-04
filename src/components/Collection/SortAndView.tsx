@@ -1,4 +1,6 @@
+import { useSearchParams } from "react-router-dom";
 import type { ProductTileView } from "../../Pages/Collection";
+import type { ProductFilters } from "../../api/getData";
 
 interface SortAndViewItems {
   productAmount: number | string;
@@ -13,6 +15,12 @@ export default function SortAndView({
   tileHandler,
   modalHandler,
 }: SortAndViewItems) {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  function handleChangeSort(value: string) {
+    setSearchParams({ sort: value });
+  }
+
   return (
     <div className="flex w-full flex-row uppercase justify-between tracking-[.2rem] font-thin  py-4 md:py-8 md:px-4 px-0 border-0 md:border md:border-border backdrop:none md:backdrop-brightness-105 font-body">
       <div className="w-1/3">
@@ -37,6 +45,7 @@ export default function SortAndView({
             name="sort"
             id="sort"
             className="text-sm md:text-[1rem] w-1/3 md:w-auto"
+            onChange={(e) => handleChangeSort(e.target.value)}
           >
             <option value="newest">Newest Arrivals</option>
             <option value="price">Price</option>

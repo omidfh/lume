@@ -1,17 +1,36 @@
-import { mockData } from "../fakeData/data";
+import DataError from "../components/DataError";
+import Loading from "../components/Loading";
 import ImagesComponents from "../components/SingleProduct/ImagesComponents";
 import InformationComponents from "../components/SingleProduct/InformationComponents";
 import MiddleTextComponent from "../components/SingleProduct/MiddleTextComponent";
 import SimilarProducts from "../components/SingleProduct/SimilarProducts";
+import { useGetSingleProduct } from "../hooks/useGetSingleProduct";
 
 export default function SingleProduct() {
   const { pathname } = window.location;
 
-  const productId = pathname.split("/").at(-1);
-  const productDetails = mockData.find((item) => item.id === productId);
+  const productId = pathname.split("/").at(-1) ?? "";
 
-  if (!productDetails) {
-    return <p className="text-main">Product not found.</p>;
+  const {
+    data: productDetails,
+    isPending,
+    isError,
+    error,
+  } = useGetSingleProduct(productId);
+
+  if (isPending) {
+    return <Loading message="Loading Product Details" />;
+  }
+
+  if (isError || !productDetails) {
+    return (
+      <DataError
+        message={
+          error?.message ||
+          "There is an error with getting product details please refresh the page or try again later"
+        }
+      />
+    );
   }
 
   return (

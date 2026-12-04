@@ -16,7 +16,7 @@ export const mockData: Product[] = [
     colorway: "SMOKE GREY",
     colorCode: "#6E6E6E",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: "PURE WOOL",
     description:
@@ -177,7 +177,7 @@ export const mockData: Product[] = [
     colorway: "CHARCOAL DEEP",
     colorCode: "#4A4A4C",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: "HANDMADE",
     description:
@@ -338,7 +338,7 @@ export const mockData: Product[] = [
     colorway: "SAND STONE",
     colorCode: "#C8B08D",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: null,
     description:
@@ -392,7 +392,7 @@ export const mockData: Product[] = [
     colorway: "CHARCOAL ASH",
     colorCode: "#3F3F41",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: null,
     description:
@@ -499,7 +499,7 @@ export const mockData: Product[] = [
     colorway: "SAND LINEN",
     colorCode: "#EDE4D0",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: false,
     tag: null,
     description:
@@ -605,7 +605,7 @@ export const mockData: Product[] = [
     colorway: "MIDNIGHT NAVY",
     colorCode: "#1C2333",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: false,
     tag: null,
     description:
@@ -712,7 +712,7 @@ export const mockData: Product[] = [
     colorway: "OBSIDIAN BLACK",
     colorCode: "#121212",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: "PURE WOOL",
     description:
@@ -871,7 +871,7 @@ export const mockData: Product[] = [
     colorway: "CHARCOAL DEEP",
     colorCode: "#4A4A4C",
     sizes: ["S", "M", "L", "XL"],
-    sizeRange: "0 — 3",
+    sizeRange: "1 — 4",
     isNew: true,
     tag: "HANDMADE",
     description:

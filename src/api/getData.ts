@@ -1,13 +1,26 @@
 import { mockData } from "../fakeData/data";
 import type { Product, Size } from "../types/product";
 
-type ProductFilters = {
+export type ProductFilters = {
   categories?: string[];
   colors?: string[];
   minPrice?: number;
   maxPrice?: number;
   size?: Size;
   newProducts?: boolean;
+};
+
+type GetFilteredItems = {
+  filters: {
+    categories?: string[];
+    colors?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    size?: Size;
+    newProducts?: boolean;
+  };
+  pageSize: number;
+  page: number;
 };
 
 type ProductsResponse = {
@@ -50,28 +63,32 @@ export function getSingleProduct(id: string): Promise<Product> {
 }
 
 export function getFilteredProducts(
-  filters: ProductFilters,
-): Promise<Product[]> {
+  items: GetFilteredItems,
+): Promise<ProductsResponse> {
   return new Promise((resolve, reject) => {
+    const start = (items.page - 1) * items.pageSize;
+
     setTimeout(() => {
       const foundProducts = mockData.filter((item) => {
         const matchesCategory =
-          !filters.categories?.length ||
-          filters.categories.includes(item.category);
+          !items.filters.categories?.length ||
+          items.filters.categories.includes(item.category);
 
         const matchesColor =
-          !filters.colors?.length ||
-          item.colors.some((color) => filters.colors!.includes(color));
+          !items.filters.colors?.length ||
+          item.colors.some((color) => items.filters.colors!.includes(color));
 
         const matchesMinPrice =
-          filters.minPrice === undefined || item.price >= filters.minPrice;
+          items.filters.minPrice === undefined ||
+          item.price >= items.filters.minPrice;
 
         const matchesMaxPrice =
-          filters.maxPrice === undefined || item.price <= filters.maxPrice;
+          items.filters.maxPrice === undefined ||
+          item.price <= items.filters.maxPrice;
 
         const matchesSize =
-          !filters.size?.length ||
-          item.sizes.some((size) => filters.size!.includes(size));
+          !items.filters.size?.length ||
+          item.sizes.some((size) => items.filters.size === size);
 
         return (
           matchesCategory &&
@@ -87,8 +104,9 @@ export function getFilteredProducts(
         reject(new Error("Failed to load products"));
         return;
       }
+      const products = foundProducts.slice(start, start + items.pageSize);
 
-      resolve(foundProducts);
+      resolve({ data: [...products], allItemsLength: foundProducts.length });
     }, 2000);
   });
 }

@@ -9,6 +9,8 @@ import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
 import Loading from "../components/Loading";
 import { useGetProducts } from "../hooks/useGetProducts";
 import DataError from "../components/DataError";
+import { useSearchParams } from "react-router-dom";
+import { useGetFilteredProducts } from "../hooks/useGetFilteredProducts";
 
 export interface ProductTileView {
   value: number;
@@ -18,6 +20,16 @@ export interface ProductTileView {
 export default function Collection() {
   const [activeCols, setActiveCols] = useState(4);
   const [modalOpened, setModalOpened] = useState(false);
+  const [searchParams] = useSearchParams();
+  const hasFilters =
+    searchParams.has("categories") ||
+    searchParams.has("colors") ||
+    searchParams.has("size") ||
+    searchParams.has("minPrice") ||
+    searchParams.has("maxPrice");
+
+  const filteredQuery = useGetFilteredProducts(8, hasFilters);
+  const productsQuery = useGetProducts(8, !hasFilters);
 
   const {
     data,
@@ -27,8 +39,7 @@ export default function Collection() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useGetProducts(8);
-
+  } = hasFilters ? filteredQuery : productsQuery;
   const visibleProducts = data?.pages.flatMap((page) => page.data) ?? [];
   const shownCount = visibleProducts.length;
   const totalCount = data?.pages[0]?.allItemsLength ?? 0;
@@ -82,6 +93,7 @@ export default function Collection() {
       />
     );
   }
+
   return (
     <>
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">

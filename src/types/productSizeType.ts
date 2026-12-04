@@ -1,5 +1,7 @@
+import type { Size } from "./product";
+
 export interface ProductSize {
-  name: string;
+  name: Exclude<Size, "">;
   value: number;
   europeValue: number;
 }

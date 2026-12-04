@@ -1,8 +1,9 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getAllProducts } from "../api/getData";
 
-export function useGetProducts(pageSize: number) {
+export function useGetProducts(pageSize: number, enabled = true) {
   return useInfiniteQuery({
+    enabled,
     queryKey: ["products", pageSize],
 
     initialPageParam: 1,

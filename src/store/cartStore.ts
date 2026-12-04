@@ -22,8 +22,6 @@ export const useBag = create<BagStore>()(
         })),
 
       addQuantityToItem: (data) => {
-        console.log(`add quantity for ${data}`);
-
         set((state) => ({
           items: state.items.map((item) =>
             item.id === data.id &&
@@ -36,7 +34,6 @@ export const useBag = create<BagStore>()(
       },
 
       reduceItemQuantity: (data) => {
-        console.log(`reduce quantity for ${data}`);
         set((state) => ({
           items: state.items.map((item) =>
             item.id === data.id &&
@@ -49,10 +46,6 @@ export const useBag = create<BagStore>()(
       },
 
       removeItem: (data) => {
-        console.log(data.color);
-        console.log(
-          `remove item ${"color:" + data.color + "id:" + data.id + "size:" + data.size + "quantity:" + data.quantity}`,
-        );
         set((state) => ({
           items: state.items.filter(
             (item) =>
