@@ -112,13 +112,21 @@ export default function Collection() {
           <div className="w-1/5 max-w-[350px] hidden md:block">
             <FilterProduct closeModal={modalHandler} />
           </div>
-          <div
-            className={`md:w-4/5 w-full flex flex-row flex-wrap  justify-between md:grid ${gridColsClass} gap-4 `}
-          >
-            {visibleProducts.map((item) => (
-              <ProductCard key={item.id} data={item} />
-            ))}
-          </div>
+          {!visibleProducts.length ? (
+            <div className="w-full flex justify-center items-center">
+              <p className="w-full text-center font-headline text-[2rem]">
+                There are no Products to show for the moment
+              </p>
+            </div>
+          ) : (
+            <div
+              className={`md:w-4/5 w-full flex flex-row flex-wrap  justify-between md:grid ${gridColsClass} gap-4 `}
+            >
+              {visibleProducts.map((item) => (
+                <ProductCard key={item.id} data={item} />
+              ))}
+            </div>
+          )}
         </div>
 
         {isFetchingNextPage ? (

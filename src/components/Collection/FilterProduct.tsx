@@ -145,8 +145,7 @@ export default function FilterProduct({
   return (
     <div className="w-full backdrop-brightness-105  border border-border flex flex-col p-4 font-thin font-body tracking-[.1rem]">
       <div className=" justify-between border-b border-border pb-4 hidden md:flex">
-        <p className="uppercase">Filter</p>
-        <button className="uppercase cursor-pointer">Clear ALL</button>
+        <p className="uppercase">Filters</p>
       </div>
       {filterData.map((data, i) => (
         <React.Fragment key={i}>
