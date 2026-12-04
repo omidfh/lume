@@ -114,7 +114,7 @@ export default function Collection() {
           </div>
           {!visibleProducts.length ? (
             <div className="w-full flex justify-center items-center">
-              <p className="w-full text-center font-headline text-[2rem]">
+              <p className="w-full text-center font-headline text-xl md:text-[2rem]">
                 There are no Products to show for the moment
               </p>
             </div>
