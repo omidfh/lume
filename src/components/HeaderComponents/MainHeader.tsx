@@ -2,11 +2,9 @@ import { SlBag, SlHeart } from "react-icons/sl";
 import routes from "../../routes/routes";
 import { useBag } from "../../store/cartStore";
 import { useSaved } from "../../store/savedStore";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function MainHeader() {
-  const params = useParams();
-  console.log(params);
   const path = window.location.pathname;
   const bagItems = useBag((state) => state.items);
   const savedCount = useSaved((state) => state.items);
