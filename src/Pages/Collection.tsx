@@ -99,7 +99,7 @@ export default function Collection() {
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">
         <BreadCrumb path={pathname} />
 
-        <CollectionHeader />
+        <CollectionHeader collectionView="COLLECTION" />
 
         <SortAndView
           productAmount={shownCount}

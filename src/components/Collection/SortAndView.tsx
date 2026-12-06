@@ -1,6 +1,5 @@
 import { useSearchParams } from "react-router-dom";
 import type { ProductTileView } from "../../Pages/Collection";
-import type { ProductFilters } from "../../api/getData";
 
 interface SortAndViewItems {
   productAmount: number | string;
@@ -15,7 +14,7 @@ export default function SortAndView({
   tileHandler,
   modalHandler,
 }: SortAndViewItems) {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [, setSearchParams] = useSearchParams();
 
   function handleChangeSort(value: string) {
     setSearchParams({ sort: value });

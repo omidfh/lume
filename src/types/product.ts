@@ -15,7 +15,7 @@ export type Gender = "men" | "women";
 
 export type Currency = "USD" | "EUR" | "GBP";
 
-export type Size = "XS" | "S" | "M" | "L" | "XL" | "";
+export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL" | "";
 
 export type Prices = string[];
 
