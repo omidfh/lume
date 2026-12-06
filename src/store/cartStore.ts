@@ -11,6 +11,12 @@ type BagStore = {
   removeItem: (itemData: Bag) => void;
 };
 
+export function compareItems(item: Bag, data: Bag): boolean {
+  return (
+    item.id === data.id && item.color === data.color && item.size === data.size
+  );
+}
+
 export const useBag = create<BagStore>()(
   persist(
     (set) => ({
@@ -24,9 +30,7 @@ export const useBag = create<BagStore>()(
       addQuantityToItem: (data) => {
         set((state) => ({
           items: state.items.map((item) =>
-            item.id === data.id &&
-            item.color === data.color &&
-            item.size === data.size
+            compareItems(item, data)
               ? { ...item, quantity: item.quantity + 1 }
               : item,
           ),
@@ -34,12 +38,12 @@ export const useBag = create<BagStore>()(
       },
 
       reduceItemQuantity: (data) => {
+        if (data.quantity === 1) return;
+
         set((state) => ({
           items: state.items.map((item) =>
-            item.id === data.id &&
-            item.color === data.color &&
-            item.size === data.size
-              ? { ...item, quantity: item.quantity - 1 }
+            compareItems(item, data)
+              ? { ...item, quantity: Math.max(1, item.quantity - 1) }
               : item,
           ),
         }));
@@ -47,14 +51,7 @@ export const useBag = create<BagStore>()(
 
       removeItem: (data) => {
         set((state) => ({
-          items: state.items.filter(
-            (item) =>
-              !(
-                item.id === data.id &&
-                item.color === data.color &&
-                item.size === data.size
-              ),
-          ),
+          items: state.items.filter((item) => !compareItems(item, data)),
         }));
       },
     }),

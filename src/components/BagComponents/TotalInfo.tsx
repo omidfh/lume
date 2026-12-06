@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Divider from "../Divider";
 import { IoIosArrowRoundForward } from "react-icons/io";
 
@@ -27,15 +28,15 @@ export default function TotalInfo({ totalPrice }: { totalPrice: TotalPrice }) {
         Complimentary shipping on orders over $250 · Free returns within 14 days
       </p>
 
-      <a
-        href="/collection"
+      <Link
+        to="/collection"
         className="flex justify-center cursor-pointer flex-row gap-1 md:gap-3 items-center tracking-[0.1rem] md:tracking-[0.2rem] text-main text-xs  md:text-sm underline underline-offset-3  font-light uppercase w-full"
       >
         <p className="p-0 m-0 line-clamp-1 font-body  font-extralight">
           Continue shopping
         </p>
         <IoIosArrowRoundForward className="hidden md:block text-2xl" />
-      </a>
+      </Link>
     </div>
   );
 }

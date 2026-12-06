@@ -3,6 +3,7 @@ import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import JournalCard from "../JournalCard";
 import { journalData } from "../../fakeData/journalData";
 import Divider from "../Divider";
+import { Link } from "react-router-dom";
 
 export default function Journal() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -27,14 +28,14 @@ export default function Journal() {
             </p>
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
-            <a
-              href="#"
+            <Link
+              to="#"
               className="flex flex-row gap-2 md:gap-3 font-body items-center"
             >
               <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">
                 [ ISSUE {journalData.length} ]
               </p>
-            </a>
+            </Link>
 
             {/* Slider Navigation Arrows */}
             <div className="flex items-center gap-2">

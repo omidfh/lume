@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function FooterMain() {
   return (
     <div className="flex w-full text-main justify-between py-16 uppercase">
@@ -19,25 +21,25 @@ export default function FooterMain() {
 
       {/* //*Collection */}
       <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
-        <a href="/collection" className="font-bold">
+        <Link to="/collection" className="font-bold">
           COLLECTION
-        </a>
-        <a href="/collection">Outerwear</a>
-        <a href="/collection">Tailored Suiting</a>
-        <a href="/collection">Silk & Dresses</a>
-        <a href="/collection">Knitwear</a>
-        <a href="/collection">Leather Goods</a>
+        </Link>
+        <Link to="/collection">Outerwear</Link>
+        <Link to="/collection">Tailored Suiting</Link>
+        <Link to="/collection">Silk & Dresses</Link>
+        <Link to="/collection">Knitwear</Link>
+        <Link to="/collection">Leather Goods</Link>
       </div>
 
       <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
-        <a href="#" className="font-bold">
+        <Link to="#" className="font-bold">
           ASSISTANCE
-        </a>
-        <a href="#">Client Services</a>
-        <a href="#">Complimentary Shipping</a>
-        <a href="#">Returns & Exchanges</a>
-        <a href="#">Legal & Privacy</a>
-        <a href="#">Instagram</a>
+        </Link>
+        <Link to="#">Client Services</Link>
+        <Link to="#">Complimentary Shipping</Link>
+        <Link to="#">Returns & Exchanges</Link>
+        <Link to="#">Legal & Privacy</Link>
+        <Link to="#">Instagram</Link>
       </div>
     </div>
   );

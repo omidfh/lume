@@ -2,6 +2,7 @@ import { GrAppsRounded } from "react-icons/gr";
 
 import { RiHomeLine } from "react-icons/ri";
 import { SlBag, SlHeart } from "react-icons/sl";
+import { Link } from "react-router-dom";
 
 export default function MobileItems() {
   return (
@@ -9,30 +10,30 @@ export default function MobileItems() {
       <div className="flex flex-row border-t border-border justify-evenly  py-4 backdrop-brightness-15 uppercase text-muted">
         <div className="flex flex-col justify-center items-center gap-2">
           <RiHomeLine className="text-[1.4rem]" />
-          <a href="/" className="text-[.7rem] tracking-widest font-thin">
+          <Link to="/" className="text-[.7rem] tracking-widest font-thin">
             Home
-          </a>
+          </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
           <GrAppsRounded className="text-[1.4rem]" />{" "}
-          <a
-            href="/collection"
+          <Link
+            to="/collection"
             className="text-[.7rem] tracking-widest font-thin"
           >
             Catalog
-          </a>
+          </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
           <SlHeart className="text-[1.4rem]" />
-          <a href="/saved" className="text-[.7rem] tracking-widest font-thin">
+          <Link to="/saved" className="text-[.7rem] tracking-widest font-thin">
             Saved
-          </a>
+          </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
           <SlBag className="text-[1.4rem]" />
-          <a href="/bag" className="text-[.7rem] tracking-widest font-thin">
+          <Link to="/bag" className="text-[.7rem] tracking-widest font-thin">
             Bag
-          </a>
+          </Link>
         </div>
       </div>
     </div>

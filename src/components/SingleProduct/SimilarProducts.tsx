@@ -1,6 +1,7 @@
 import ProductCard from "../ProductCard";
 import { similarProductData } from "../../tools/similarProductData";
 import type { Product } from "../../types/product";
+import { Link } from "react-router-dom";
 
 export interface SimilarProductsItems {
   productDetails: Product;
@@ -20,8 +21,8 @@ export default function SimilarProducts({
             YOU MAY ALSO LIKE
           </p>
         </div>
-        <a
-          href="/collection"
+        <Link
+          to="/collection"
           className="flex flex-row gap-2 md:gap-3 font-body items-center"
         >
           <p className="hidden underline md:block text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.3rem] ">
@@ -30,7 +31,7 @@ export default function SimilarProducts({
           <p className="md:hidden underline text-xs md:text-[1rem] font-body font-extralight tracking-widest ">
             VIEW ALL
           </p>
-        </a>
+        </Link>
       </div>
       <div className=" w-full flex flex-row flex-wrap justify-between md:grid md:grid-cols-4 gap-4">
         {similarProductData(productDetails)

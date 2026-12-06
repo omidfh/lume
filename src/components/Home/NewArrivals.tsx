@@ -2,6 +2,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../ProductCard";
 import { mockData } from "../../fakeData/data";
 import Divider from "../Divider";
+import { Link } from "react-router-dom";
 
 export default function NewArrivals() {
   return (
@@ -15,15 +16,15 @@ export default function NewArrivals() {
             NEW ARRIVALS
           </p>
         </div>
-        <a
-          href="#"
+        <Link
+          to="#"
           className="flex flex-row gap-2 md:gap-3 font-body items-center"
         >
           <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">
             VIEW ALL
           </p>
           <IoIosArrowRoundForward className="font-normal text-md md:text-2xl" />
-        </a>
+        </Link>
       </div>
       <Divider />
       <div className=" w-full flex flex-row flex-wrap justify-between md:grid md:grid-cols-4 gap-4">

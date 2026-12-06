@@ -2,6 +2,7 @@ import BreadCrumb from "../components/BreadCrumb";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../components/ProductCard";
 import { useSaved } from "../store/savedStore";
+import { Link } from "react-router-dom";
 
 export default function Saved() {
   const { pathname } = window.location;
@@ -23,15 +24,15 @@ export default function Saved() {
           </p>
         </div>
 
-        <a
-          href="/collection"
+        <Link
+          to="/collection"
           className="flex justify-end cursor-pointer flex-row gap-1 md:gap-3 items-center tracking-[0.1rem] md:tracking-[0.2rem] text-main text-xs  md:text-lg underline underline-offset-3  font-light uppercase"
         >
           <p className="p-0 m-0 line-clamp-1 font-body  font-extralight">
             Continue shopping
           </p>
           <IoIosArrowRoundForward className="hidden md:block text-2xl" />
-        </a>
+        </Link>
       </div>
 
       {!savedItems.length ? (
@@ -45,12 +46,12 @@ export default function Saved() {
           {savedItems.map((item) => (
             <div key={item.id} className="min-w-0 flex flex-col gap-4">
               <ProductCard data={item} fullWidth />
-              <a
-                href={`collection/${item.id}`}
+              <Link
+                to={`collection/${item.id}`}
                 className="text-center backdrop-brightness-130 font-extralight text-xs md:text-base md:w-full  py-4 uppercase cursor-pointer hover:bg-surface2 hover:text-main2 transition-all duration-200 ease-in-out"
               >
                 View Product
-              </a>
+              </Link>
             </div>
           ))}
         </div>

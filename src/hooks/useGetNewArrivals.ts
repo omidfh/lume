@@ -3,7 +3,7 @@ import { getAllNewProducts } from "../api/getData";
 
 export function useGetNewArrivals(pageSize: number) {
   return useInfiniteQuery({
-    queryKey: ["products", pageSize],
+    queryKey: ["newProducts", pageSize],
 
     initialPageParam: 1,
 

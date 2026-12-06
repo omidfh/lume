@@ -1,3 +1,4 @@
+import { useParams } from "react-router-dom";
 import DataError from "../components/DataError";
 import Loading from "../components/Loading";
 import ImagesComponents from "../components/SingleProduct/ImagesComponents";
@@ -9,7 +10,9 @@ import { useGetSingleProduct } from "../hooks/useGetSingleProduct";
 export default function SingleProduct() {
   const { pathname } = window.location;
 
-  const productId = pathname.split("/").at(-1) ?? "";
+  const params = useParams();
+
+  const productId = params.id ?? "";
 
   const {
     data: productDetails,
