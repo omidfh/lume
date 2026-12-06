@@ -6,7 +6,7 @@ import { BsTruck } from "react-icons/bs";
 import CollapsedInfo from "./CollapsedInfo";
 import type { ImagesComponentsItems } from "./ImagesComponents";
 import type { Size } from "../../types/product";
-import { compareItems, useBag } from "../../store/cartStore";
+import { useBag } from "../../store/cartStore";
 import toast from "react-hot-toast";
 import { useSaved } from "../../store/savedStore";
 
@@ -17,8 +17,6 @@ export default function InformationComponents({
   const [selectedColor, setSelectedColor] = useState(productDetails.colors[0]);
   const [selectedSize, setSelectedSize] = useState(productDetails.sizes[0]);
   const addToBag = useBag((state) => state.addItem);
-  const bagItems = useBag((state) => state.items);
-  const addQuantityToBag = useBag((state) => state.addQuantityToItem);
 
   const isSaved = useSaved((state) =>
     state.items.some((item) => item.id === productDetails.id),
@@ -54,13 +52,7 @@ export default function InformationComponents({
       size: selectedSize,
       color: selectedColor,
     };
-    const isInBag = bagItems.some((item) => compareItems(item, itemDataForBag));
-
-    if (isInBag) {
-      addQuantityToBag(itemDataForBag);
-    } else {
-      addToBag(itemDataForBag);
-    }
+    addToBag(itemDataForBag);
 
     toast.success("Item Added to Bag");
   }

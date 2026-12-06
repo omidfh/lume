@@ -22,11 +22,23 @@ export const useBag = create<BagStore>()(
     (set) => ({
       items: [],
       clearCart: () => set({ items: [] }),
-      addItem: (item) =>
-        set((state) => ({
-          items: [...state.items, item],
-        })),
+      addItem: (item) => {
+        set((state) => {
+          const exists = state.items.some((savedItem) =>
+            compareItems(savedItem, item),
+          );
 
+          return {
+            items: exists
+              ? state.items.map((savedItem) =>
+                  compareItems(savedItem, item)
+                    ? { ...savedItem, quantity: savedItem.quantity + item.quantity }
+                    : savedItem,
+                )
+              : [...state.items, item],
+          };
+        });
+      },
       addQuantityToItem: (data) => {
         set((state) => ({
           items: state.items.map((item) =>

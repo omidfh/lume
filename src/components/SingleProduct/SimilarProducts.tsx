@@ -7,6 +7,8 @@ export interface SimilarProductsItems {
   productDetails: Product;
 }
 
+///!should implement useGetSimilarProducts.ts and getSimilarProducts for this page
+
 export default function SimilarProducts({
   productDetails,
 }: SimilarProductsItems) {

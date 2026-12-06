@@ -6,6 +6,10 @@ import TotalInfo from "../components/BagComponents/TotalInfo";
 import { useBag } from "../store/cartStore";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
+import Loading from "../components/Loading";
+import DataError from "../components/DataError";
+import { useQueries } from "@tanstack/react-query";
+import { getSingleProduct } from "../api/getData";
 
 export default function Bag() {
   const { pathname } = window.location;
@@ -13,6 +17,24 @@ export default function Bag() {
   const bagItems = useBag((state) => state.items);
   const removeItemFunction = useBag((state) => state.removeItem);
 
+  const productIds = [...new Set(bagItems.map((item) => item.id))];
+
+  const productQueries = useQueries({
+    queries: productIds.map((id) => ({
+      queryKey: ["singleProduct", id],
+      queryFn: () => getSingleProduct(id),
+    })),
+  });
+
+  const isPending = productQueries.some((query) => query.isPending);
+  const isError = productQueries.some((query) => query.isError);
+  const error = productQueries.some((query) => query.error);
+
+  const products = productQueries.flatMap((query) =>
+    query.data ? [query.data] : [],
+  );
+
+  // //! should create product.inStock === false for data fetch
   useEffect(() => {
     // Read the current store so a repeated effect does not remove items twice.
     const unavailableItems = useBag
@@ -33,11 +55,24 @@ export default function Bag() {
   }, [bagItems, removeItemFunction]);
 
   const totalPrice = bagItems.reduce((acc, item) => {
-    const product = mockData.find((mockItem) => mockItem.id === item.id);
+    const product = products.find((mockItem) => mockItem.id === item.id);
     return acc + (product?.price ?? 0) * item.quantity;
   }, 0);
 
-  if (!bagItems) return;
+  if (isPending) {
+    return <Loading message="Loading Product Details" />;
+  }
+
+  if (isError || !bagItems) {
+    return (
+      <DataError
+        message={
+          error?.message ||
+          "There is an error with getting bag details please refresh the page or try again later"
+        }
+      />
+    );
+  }
 
   return (
     <>

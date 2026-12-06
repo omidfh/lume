@@ -1,11 +1,13 @@
 import { FaMinus, FaPlus } from "react-icons/fa";
-import { mockData } from "../../fakeData/data";
 import Divider from "../Divider";
 import type { Bag } from "../../types/bag";
 import { useBag } from "../../store/cartStore";
 import toast from "react-hot-toast";
 import { useState } from "react";
 import ModalComponent from "../ModalComponent";
+import { useGetSingleProduct } from "../../hooks/useGetSingleProduct";
+import Loading from "../Loading";
+import DataError from "../DataError";
 
 interface ItemData {
   itemData: Bag;
@@ -17,9 +19,12 @@ export default function BagItem({ itemData }: ItemData) {
   const itemIncrease = useBag((state) => state.addQuantityToItem);
   const itemDecrease = useBag((state) => state.reduceItemQuantity);
 
-  const productDetails = mockData.find(
-    (mockItem) => mockItem.id === itemData.id,
-  );
+  const {
+    data: productDetails,
+    isPending,
+    isError,
+    error,
+  } = useGetSingleProduct(itemData.id);
 
   function handleRemoveItem() {
     setModalOpened(true);
@@ -40,6 +45,21 @@ export default function BagItem({ itemData }: ItemData) {
     }
     itemDecrease(itemData);
     toast.success("Item Quantity Decreased");
+  }
+
+  if (isPending) {
+    return <Loading message="Loading Product Details" />;
+  }
+
+  if (isError || !productDetails) {
+    return (
+      <DataError
+        message={
+          error?.message ||
+          "There is an error with getting product details please refresh the page or try again later"
+        }
+      />
+    );
   }
 
   return (

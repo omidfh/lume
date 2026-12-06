@@ -60,6 +60,7 @@ export default function FilterProduct({
     closeModal(false);
   }
 
+  ///! should write get colors , getCategories in api and hooks
   const categories = [...new Set(mockData.map((item) => item.category))];
   const colors = [
     ...new Map(

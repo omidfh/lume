@@ -1,10 +1,30 @@
 import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../ProductCard";
-import { mockData } from "../../fakeData/data";
+// import { mockData } from "../../fakeData/data";
 import Divider from "../Divider";
 import { Link } from "react-router-dom";
+import { useGetNewArrivals } from "../../hooks/useGetNewArrivals";
+import Loading from "../Loading";
+import DataError from "../DataError";
 
 export default function NewArrivals() {
+  const { data, isPending, isError, error } = useGetNewArrivals(4);
+
+  if (isPending) {
+    return <Loading message="Loading New Arrivals" />;
+  }
+
+  if (isError) {
+    return (
+      <DataError
+        message={
+          error.message ||
+          "There is an error with getting the newest product list please refresh the page or try again later"
+        }
+      />
+    );
+  }
+
   return (
     <div className="flex flex-col w-full text-main">
       <div className="flex justify-between items-end">
@@ -28,9 +48,9 @@ export default function NewArrivals() {
       </div>
       <Divider />
       <div className=" w-full flex flex-row flex-wrap justify-between md:grid md:grid-cols-4 gap-4">
-        {mockData.slice(0, 4).map((item) => (
-          <ProductCard key={item.id} data={item} />
-        ))}
+        {data?.pages.flatMap((page) =>
+          page.data.map((item) => <ProductCard key={item.id} data={item} />),
+        )}
       </div>
     </div>
   );
