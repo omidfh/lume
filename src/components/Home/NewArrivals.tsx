@@ -1,6 +1,5 @@
 import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../ProductCard";
-// import { mockData } from "../../fakeData/data";
 import Divider from "../Divider";
 import { Link } from "react-router-dom";
 import { useGetNewArrivals } from "../../hooks/useGetNewArrivals";

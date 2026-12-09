@@ -1,17 +1,27 @@
 import ProductCard from "../ProductCard";
-import { similarProductData } from "../../tools/similarProductData";
 import type { Product } from "../../types/product";
 import { Link } from "react-router-dom";
+import { useGetSimilarProducts } from "../../hooks/useGetSimilarProducts";
+import Loading from "../Loading";
+import DataError from "../DataError";
 
 export interface SimilarProductsItems {
   productDetails: Product;
 }
 
-///!should implement useGetSimilarProducts.ts and getSimilarProducts for this page
-
 export default function SimilarProducts({
   productDetails,
 }: SimilarProductsItems) {
+  const { data, isPending, isError, error } =
+    useGetSimilarProducts(productDetails);
+
+  if (isPending) return <Loading message="Loading Similar Products" />;
+
+  if (isError) {
+    return <DataError message={error?.message} />;
+  }
+
+  if (!data?.length) return null;
   return (
     <div className="flex flex-col w-full  gap-6 text-main">
       <div className="flex justify-between items-end">
@@ -36,11 +46,9 @@ export default function SimilarProducts({
         </Link>
       </div>
       <div className=" w-full flex flex-row flex-wrap justify-between md:grid md:grid-cols-4 gap-4">
-        {similarProductData(productDetails)
-          .slice(0, 4)
-          .map((item) => (
-            <ProductCard key={item.id} data={item} />
-          ))}
+        {data?.slice(0, 4).map((item) => (
+          <ProductCard key={item.id} data={item} />
+        ))}
       </div>
     </div>
   );

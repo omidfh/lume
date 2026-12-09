@@ -1,5 +1,4 @@
 import BreadCrumb from "../components/BreadCrumb";
-import { mockData } from "../fakeData/data";
 import Divider from "../components/Divider";
 import BagItem from "../components/BagComponents/BagItem";
 import TotalInfo from "../components/BagComponents/TotalInfo";
@@ -10,6 +9,7 @@ import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useQueries } from "@tanstack/react-query";
 import { getSingleProduct } from "../api/getData";
+import { useGetInStockItems } from "../hooks/useGetInStockItems";
 
 export default function Bag() {
   const { pathname } = window.location;
@@ -18,6 +18,13 @@ export default function Bag() {
   const removeItemFunction = useBag((state) => state.removeItem);
 
   const productIds = [...new Set(bagItems.map((item) => item.id))];
+
+  const {
+    data: outOfStockIds,
+    isPending: isStockPending,
+    isError: isStockError,
+    error: stockError,
+  } = useGetInStockItems(productIds);
 
   const productQueries = useQueries({
     queries: productIds.map((id) => ({
@@ -28,22 +35,18 @@ export default function Bag() {
 
   const isPending = productQueries.some((query) => query.isPending);
   const isError = productQueries.some((query) => query.isError);
-  const error = productQueries.some((query) => query.error);
+  const error = productQueries.find((query) => query.isError)?.error;
 
   const products = productQueries.flatMap((query) =>
     query.data ? [query.data] : [],
   );
 
-  // //! should create product.inStock === false for data fetch
   useEffect(() => {
+    if (isStockPending || isStockError || !outOfStockIds) return;
     // Read the current store so a repeated effect does not remove items twice.
     const unavailableItems = useBag
       .getState()
-      .items.filter((item) =>
-        mockData.some(
-          (product) => product.id === item.id && product.inStock === false,
-        ),
-      );
+      .items.filter((item) => outOfStockIds.includes(item.id));
 
     if (unavailableItems.length === 0) return;
 
@@ -52,21 +55,28 @@ export default function Bag() {
       id: "bag-out-of-stock",
       duration: 5000,
     });
-  }, [bagItems, removeItemFunction]);
+  }, [
+    bagItems,
+    removeItemFunction,
+    outOfStockIds,
+    isStockPending,
+    isStockError,
+  ]);
 
   const totalPrice = bagItems.reduce((acc, item) => {
     const product = products.find((mockItem) => mockItem.id === item.id);
     return acc + (product?.price ?? 0) * item.quantity;
   }, 0);
 
-  if (isPending) {
+  if (bagItems.length > 0 && (isPending || isStockPending)) {
     return <Loading message="Loading Product Details" />;
   }
 
-  if (isError || !bagItems) {
+  if (bagItems.length > 0 && (isError || isStockError)) {
     return (
       <DataError
         message={
+          stockError?.message ||
           error?.message ||
           "There is an error with getting bag details please refresh the page or try again later"
         }

@@ -1,10 +1,9 @@
 import type { ProductFilters } from "../../../api/getData";
-import type { Product } from "../../../types/product";
 import type { Dispatch, SetStateAction } from "react";
 
 interface FilterItemsTypes {
   title: string;
-  quantity: Product[];
+  quantity: number;
   color?: string;
   setFilterValues: Dispatch<SetStateAction<ProductFilters>>;
   filterValues: ProductFilters;
@@ -50,7 +49,7 @@ export default function FilterItems({
             {title}
           </label>
         </div>
-        {quantity.length > 0 && <p className="text-sm">{quantity?.length}</p>}
+        {quantity > 0 && <p className="text-sm">{quantity}</p>}
       </div>
     </div>
   );

@@ -1,5 +1,4 @@
 import CollapseDrawer from "../CollapseDrawer";
-import { mockData } from "../../fakeData/data";
 import Divider from "../Divider";
 import FilterItems from "./FilterComponents/FilterItems";
 import FilterSize from "./FilterComponents/FilterSize";
@@ -10,6 +9,12 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { ProductFilters } from "../../api/getData";
 import { normalizeFilters } from "../../tools/normalizeFilters";
+import {
+  useGetCategories,
+  useGetColor,
+} from "../../hooks/useGetColorOrCategories";
+import Loading from "../Loading";
+import DataError from "../DataError";
 
 export default function FilterProduct({
   closeModal,
@@ -19,6 +24,19 @@ export default function FilterProduct({
   const [searchParams, setSearchParams] = useSearchParams();
   const min = searchParams.get("minPrice");
   const max = searchParams.get("maxPrice");
+
+  const {
+    data: colors,
+    isPending: isGettingColors,
+    isError,
+    error,
+  } = useGetColor("colors");
+  const {
+    data: categories,
+    isPending: isGettingCategories,
+    isError: isError2,
+    error: error2,
+  } = useGetCategories("category");
 
   const sizeParam = searchParams.get("size");
 
@@ -60,31 +78,21 @@ export default function FilterProduct({
     closeModal(false);
   }
 
-  ///! should write get colors , getCategories in api and hooks
-  const categories = [...new Set(mockData.map((item) => item.category))];
-  const colors = [
-    ...new Map(
-      mockData.map((item) => [
-        item.colors[0],
-        { name: item.colors[0], color: item.colorCode },
-      ]),
-    ).values(),
-  ];
-
   const prices: Prices = ["$200 - $400", "$400 - $600", "$600 +"];
   const filterData = [
     {
       title: "category",
-      component: categories.map((item, i) => (
-        <FilterItems
-          nameValue={"categories"}
-          filterValues={filterValues}
-          setFilterValues={setFilterValues}
-          title={item}
-          key={i}
-          quantity={mockData.filter((cat) => cat.category === item)}
-        />
-      )),
+      component:
+        categories?.data?.map((item) => (
+          <FilterItems
+            nameValue={"categories"}
+            filterValues={filterValues}
+            setFilterValues={setFilterValues}
+            title={item.name}
+            key={item.name}
+            quantity={item.quantity}
+          />
+        )) || [],
     },
     {
       title: "SIZE MATRIX",
@@ -98,14 +106,14 @@ export default function FilterProduct({
     },
     {
       title: "PALETTE",
-      component: colors.map((item) => (
+      component: colors?.data?.map((item) => (
         <FilterItems
           nameValue={"colors"}
           filterValues={filterValues}
           setFilterValues={setFilterValues}
           key={item.name}
           title={item.name}
-          quantity={mockData.filter((color) => color.colors[0] === item.name)}
+          quantity={item.quantity}
         />
       )),
     },
@@ -142,6 +150,26 @@ export default function FilterProduct({
   const filterIsClean =
     normalizeFilters(filterValues) === emptyFilters &&
     normalizeFilters(appliedFilters) === emptyFilters;
+
+  if (isGettingColors || isGettingCategories)
+    return <Loading message="Loading Category & Colors List" />;
+
+  if (isError)
+    return (
+      <DataError
+        message={
+          error?.message || "there is a problem with getting colors list"
+        }
+      />
+    );
+  if (isError2)
+    return (
+      <DataError
+        message={
+          error2?.message || "there is a problem with getting categories list"
+        }
+      />
+    );
 
   return (
     <div className="w-full backdrop-brightness-105  border border-border flex flex-col p-4 font-thin font-body tracking-[.1rem]">
