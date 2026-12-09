@@ -29,12 +29,14 @@ export default function ExpandAria({ content }: { content: JournalPost }) {
         </h2>
         <button
           type="button"
+          aria-expanded={isOpen}
+          aria-label={`${isOpen ? "Collapse" : "Expand"} ${content.title}`}
           className="flex items-center justify-center gap-2 cursor-pointer p-1"
         >
           <p className="text-xs font-thin">{content.readTime}</p>
           <div className="relative w-3.5 h-3.5 flex items-center justify-center">
-            <FaMinus className={iconClasses.opened} />
-            <FaPlus className={iconClasses.closed} />
+            <FaMinus aria-hidden="true" focusable="false" className={iconClasses.opened} />
+            <FaPlus aria-hidden="true" focusable="false" className={iconClasses.closed} />
           </div>
         </button>
       </div>

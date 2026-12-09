@@ -28,7 +28,7 @@ export function getColors(type: "colors"): Promise<ColorsResponse> {
     });
     const filteredData = [...colorMap.values()];
     setTimeout(() => {
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
         reject(new Error(`Failed to load ${type}`));
         return;
@@ -54,7 +54,7 @@ export function getCategories(type: "category"): Promise<CategoryResponse> {
       quantity,
     }));
     setTimeout(() => {
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
         reject(new Error(`Failed to load ${type}`));
         return;

@@ -23,10 +23,12 @@ export default function ModalComponent({
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto border border-border bg-bg2 p-6 text-main">
         <div className="flex flex-col gap-4 justify-center">
           <button
+            aria-label="Close dialog"
+            type="button"
             onClick={() => close(false)}
             className="flex w-full text-lg justify-end"
           >
-            <AiOutlineClose />{" "}
+            <AiOutlineClose aria-hidden="true" focusable="false" />{" "}
           </button>
           {children}
         </div>

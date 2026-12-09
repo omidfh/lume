@@ -45,7 +45,7 @@ export default function Journal() {
                 aria-label="Previous article"
                 className="p-2 border border-border hover:bg-surface text-main rounded-full transition-colors cursor-pointer"
               >
-                <SlArrowLeft className="text-xs md:text-sm" />
+                <SlArrowLeft aria-hidden="true" focusable="false" className="text-xs md:text-sm" />
               </button>
               <button
                 type="button"
@@ -53,7 +53,7 @@ export default function Journal() {
                 aria-label="Next article"
                 className="p-2 border border-border hover:bg-surface text-main rounded-full transition-colors cursor-pointer"
               >
-                <SlArrowRight className="text-xs md:text-sm" />
+                <SlArrowRight aria-hidden="true" focusable="false" className="text-xs md:text-sm" />
               </button>
             </div>
           </div>

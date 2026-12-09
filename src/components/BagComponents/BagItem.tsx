@@ -94,19 +94,21 @@ export default function BagItem({ itemData }: ItemData) {
                 <p className="text-xs md:text-base">SIZE [{itemData?.size}]</p>
                 <div className="flex justify-between w-[110px] border border-border gap-2 py-1 px-4">
                   <button
+                    aria-label={`Decrease quantity of ${productDetails.name}, size ${itemData.size}, color ${itemData.color}`}
                     onClick={handleDecreaseItem}
                     className="text-center cursor-pointer text-xs md:text-sm"
                   >
-                    <FaMinus />
+                    <FaMinus aria-hidden="true" focusable="false" />
                   </button>
                   <p className="text-md md:text-lg text-main">
                     {itemData.quantity}
                   </p>
                   <button
+                    aria-label={`Increase quantity of ${productDetails.name}, size ${itemData.size}, color ${itemData.color}`}
                     onClick={handleIncreaseItem}
                     className="text-center cursor-pointer text-xs md:text-sm"
                   >
-                    <FaPlus />
+                    <FaPlus aria-hidden="true" focusable="false" />
                   </button>
                 </div>
               </div>

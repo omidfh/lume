@@ -7,7 +7,8 @@ import Loading from "../Loading";
 import DataError from "../DataError";
 
 export default function NewArrivals() {
-  const { data, isPending, isError, error, refetch, isRefetching } = useGetNewArrivals(4);
+  const { data, isPending, isError, error, refetch, isRefetching } =
+    useGetNewArrivals(4);
 
   if (isPending) {
     return <Loading message="Loading New Arrivals" />;
@@ -44,7 +45,11 @@ export default function NewArrivals() {
           <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">
             VIEW ALL
           </p>
-          <IoIosArrowRoundForward className="font-normal text-md md:text-2xl" />
+          <IoIosArrowRoundForward
+            aria-hidden="true"
+            focusable="false"
+            className="font-normal text-md md:text-2xl"
+          />
         </Link>
       </div>
       <Divider />

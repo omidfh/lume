@@ -16,7 +16,7 @@ function App() {
         <Routes>
           <Route element={<MainLayout />}>
             {routes.map((item) => (
-              <Route path={item.url} element={item.component} />
+              <Route key={item.name} path={item.url} element={item.component} />
             ))}
 
             <Route path={"collection/:id"} element={<SingleProduct />} />

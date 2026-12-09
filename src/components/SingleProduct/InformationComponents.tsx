@@ -99,7 +99,7 @@ export default function InformationComponents({
             <button
               key={i}
               onClick={() => handleSizeSelect(item)}
-              className={`bg-${item === selectedSize ? "surface2" : "surface"}  border text-${item === selectedSize ? "main2" : "main"} hover:brightness-150 transition-all duration-100 ease-in-out cursor-pointer border-border grow p-4 text-center uppercase bg-bg2 text-sm`}
+              className={`${item === selectedSize ? "bg-surface2" : "bg-surface"}  border text-${item === selectedSize ? "main2" : "main"} hover:brightness-150 transition-all duration-100 ease-in-out cursor-pointer border-border grow p-4 text-center uppercase bg-bg2 text-sm`}
             >
               <p>{item}</p>
             </button>
@@ -136,14 +136,16 @@ export default function InformationComponents({
           Add to bag
         </button>
         <button
+          aria-label={isSaved ? "Remove product from saved" : "Save product"}
+          aria-pressed={isSaved}
           onClick={handleAddToSaved}
           className={` flex justify-center items-center w-10 h-10 md:w-20 md:h-20 border shrink-0 ${isSaved ? "bg-surface2 text-main2 hover:bg-surface hover:text-main" : "hover:bg-surface2 hover:text-main2"} hover:bg-surface2 hover:text-main2 transition-all duration-150 ease-in-out cursor-pointer`}
         >
-          <SlHeart className="flex text-md md:text-xl" />
+          <SlHeart aria-hidden="true" focusable="false" className="flex text-md md:text-xl" />
         </button>
       </div>
       <div className="flex items-center gap-2 border border-border p-2 md:border-0">
-        <BsTruck className="text-[2rem] md:text-[2.5rem] font-thin" />
+        <BsTruck aria-hidden="true" focusable="false" className="text-[2rem] md:text-[2.5rem] font-thin" />
         <p className="hidden md:block text-sm font-thin">
           Complimentary shipping on orders over $250. Delivered via
           carbon-neutral white-glove courier. Free archival returns within 14

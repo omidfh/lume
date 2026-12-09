@@ -38,7 +38,7 @@ export default function Chapter2() {
             </button>
             <button className="cursor-pointer flex underline flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light  md:flex">
               <p>VIEW GALLERY</p>
-              <IoIosArrowRoundForward className="font-normal text-4xl hover:translate-x-0.5" />
+              <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="font-normal text-4xl hover:translate-x-0.5" />
             </button>
           </div>
         </div>

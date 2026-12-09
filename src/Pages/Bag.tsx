@@ -39,8 +39,8 @@ export default function Bag() {
   const isError = productQueries.some((query) => query.isError);
   const error = productQueries.find((query) => query.isError)?.error;
 
-  const isRefetching = isStockRefetching ||
-    productQueries.some((query) => query.isRefetching);
+  const isRefetching =
+    isStockRefetching || productQueries.some((query) => query.isRefetching);
 
   function refetch() {
     if (isStockError) void refetchStock();
@@ -74,6 +74,8 @@ export default function Bag() {
     isStockPending,
     isStockError,
   ]);
+
+  const bagCount = bagItems.reduce((acc, cur) => acc + cur.quantity, 0);
 
   const totalPrice = bagItems.reduce((acc, item) => {
     const product = products.find((mockItem) => mockItem.id === item.id);
@@ -117,7 +119,7 @@ export default function Bag() {
                 YOUR Bag
               </p>
               <p className="font-body text-xs md:text-lg font-extralight uppercase tracking-[0.1rem] md:tracking-[0.2rem]">
-                {bagItems.length} items
+                {bagCount} items
               </p>
             </div>
             <Divider />

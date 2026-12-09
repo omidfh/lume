@@ -36,7 +36,7 @@ export function getAllProducts(items: {
     const start = (items.page - 1) * items.pageSize;
     const products = mockData.slice(start, start + items.pageSize);
     setTimeout(() => {
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
         reject(new Error("Failed to load products"));
         return;
@@ -51,7 +51,7 @@ export function getSingleProduct(id: string): Promise<Product> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const foundProduct = mockData.find((item) => item.id === id);
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail || !foundProduct) {
         reject(new Error("Failed to load products"));
         return;
@@ -99,7 +99,7 @@ export function getFilteredProducts(
         );
       });
 
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail || !foundProducts) {
         reject(new Error("Failed to load products"));
         return;
@@ -120,7 +120,7 @@ export function getAllNewProducts(items: {
     const start = (items.page - 1) * items.pageSize;
     const products = newProducts.slice(start, start + items.pageSize);
     setTimeout(() => {
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
         reject(new Error("Failed to load products"));
         return;

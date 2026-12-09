@@ -84,9 +84,9 @@ export default function ProductCard({
         className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center bg-surface text-main cursor-pointer md:h-12 md:w-12"
       >
         {isSaved ? (
-          <ImHeart className="text-md md:text-xl" />
+          <ImHeart aria-hidden="true" focusable="false" className="text-md md:text-xl" />
         ) : (
-          <SlHeart className="text-md md:text-xl" />
+          <SlHeart aria-hidden="true" focusable="false" className="text-md md:text-xl" />
         )}
       </button>
     </div>

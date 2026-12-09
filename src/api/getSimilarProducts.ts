@@ -19,7 +19,7 @@ export function getSimilarProducts(
         ...mockData.filter((item) => item.category === category),
       );
 
-      const shouldFail = Math.random() < 0.1;
+      const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
         reject(new Error("Failed to load products"));
         return;

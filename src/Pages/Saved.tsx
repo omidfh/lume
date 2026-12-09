@@ -31,7 +31,11 @@ export default function Saved() {
           <p className="p-0 m-0 line-clamp-1 font-body  font-extralight">
             Continue shopping
           </p>
-          <IoIosArrowRoundForward className="hidden md:block text-2xl" />
+          <IoIosArrowRoundForward
+            aria-hidden="true"
+            focusable="false"
+            className="hidden md:block text-2xl"
+          />
         </Link>
       </div>
 
@@ -47,7 +51,7 @@ export default function Saved() {
             <div key={item.id} className="min-w-0 flex flex-col gap-4">
               <ProductCard data={item} fullWidth />
               <Link
-                to={`collection/${item.id}`}
+                to={`/collection/${item.id}`}
                 className="text-center backdrop-brightness-130 font-extralight text-xs md:text-base md:w-full  py-4 uppercase cursor-pointer hover:bg-surface2 hover:text-main2 transition-all duration-200 ease-in-out"
               >
                 View Product

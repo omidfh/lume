@@ -9,13 +9,13 @@ export default function MobileItems() {
     <div className="fixed bottom-0 w-full left-0 ">
       <div className="flex flex-row border-t border-border justify-evenly  py-4 backdrop-brightness-15 uppercase text-muted">
         <div className="flex flex-col justify-center items-center gap-2">
-          <RiHomeLine className="text-[1.4rem]" />
+          <RiHomeLine aria-hidden="true" focusable="false" className="text-[1.4rem]" />
           <Link to="/" className="text-[.7rem] tracking-widest font-thin">
             Home
           </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
-          <GrAppsRounded className="text-[1.4rem]" />{" "}
+          <GrAppsRounded aria-hidden="true" focusable="false" className="text-[1.4rem]" />{" "}
           <Link
             to="/collection"
             className="text-[.7rem] tracking-widest font-thin"
@@ -24,13 +24,13 @@ export default function MobileItems() {
           </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
-          <SlHeart className="text-[1.4rem]" />
+          <SlHeart aria-hidden="true" focusable="false" className="text-[1.4rem]" />
           <Link to="/saved" className="text-[.7rem] tracking-widest font-thin">
             Saved
           </Link>
         </div>
         <div className="flex flex-col justify-center items-center gap-2">
-          <SlBag className="text-[1.4rem]" />
+          <SlBag aria-hidden="true" focusable="false" className="text-[1.4rem]" />
           <Link to="/bag" className="text-[.7rem] tracking-widest font-thin">
             Bag
           </Link>

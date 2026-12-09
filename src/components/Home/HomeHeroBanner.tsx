@@ -32,7 +32,7 @@ export default function HomeHeroBanner() {
             </button>
             <button className="cursor-pointer flex flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light hidden md:flex">
               <p>RUNWAY ARCHIVE</p>
-              <IoIosArrowRoundForward className="font-normal text-4xl" />
+              <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="font-normal text-4xl" />
             </button>
           </div>
         </div>

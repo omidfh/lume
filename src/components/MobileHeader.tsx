@@ -9,7 +9,7 @@ export default function MobileHeader() {
       <div className="flex items-center justify-between">
         {/* //* Menu Icon (Left) */}
         <div className="flex items-center1/6">
-          <SlMenu className="cursor-pointer text-lg sm:text-xl text-main" />
+          <SlMenu role="img" aria-label="Menu" focusable="false" className="cursor-pointer text-lg sm:text-xl text-main" />
         </div>
 
         {/* //* Lume Logo (Center) */}
@@ -30,8 +30,8 @@ export default function MobileHeader() {
 
         {/* //* Actions: Search, Cart, Avatar (Right) */}
         <div className="flex items-center justify-end gap-3  w-1/4">
-          <SlMagnifier className="cursor-pointer text-lg sm:text-xl text-main" />
-          <SlBag className="cursor-pointer text-lg sm:text-xl text-main" />
+          <SlMagnifier role="img" aria-label="Search" focusable="false" className="cursor-pointer text-lg sm:text-xl text-main" />
+          <SlBag role="img" aria-label="Shopping bag" focusable="false" className="cursor-pointer text-lg sm:text-xl text-main" />
           <img
             src={logoSmall}
             alt="avatar"

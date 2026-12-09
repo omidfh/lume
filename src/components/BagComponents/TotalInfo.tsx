@@ -35,7 +35,7 @@ export default function TotalInfo({ totalPrice }: { totalPrice: TotalPrice }) {
         <p className="p-0 m-0 line-clamp-1 font-body  font-extralight">
           Continue shopping
         </p>
-        <IoIosArrowRoundForward className="hidden md:block text-2xl" />
+        <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="hidden md:block text-2xl" />
       </Link>
     </div>
   );

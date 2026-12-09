@@ -106,6 +106,7 @@ export default function NewArrivals() {
             shownCount={shownCount}
             mockDataLength={totalCount}
             handleShowMoreProduct={handleShowMoreProduct}
+            disabled={isFetchingNextPage}
           />
         )}
         <div className="h-8 flex md:hidden"></div>
