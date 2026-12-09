@@ -16,6 +16,8 @@ export default function NewArrivals() {
     isPending,
     isError,
     error,
+    refetch,
+    isRefetching,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -63,6 +65,8 @@ export default function NewArrivals() {
   if (isError) {
     return (
       <DataError
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
         message={
           error.message ||
           "There is an error with getting the newest product list please refresh the page or try again later"

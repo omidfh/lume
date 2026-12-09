@@ -3,6 +3,7 @@ interface ProductCountAndMoreItems {
   mockDataLength: number;
   progress: number;
   handleShowMoreProduct: () => void;
+  disabled: boolean;
 }
 
 export default function ProductCountAndMore({
@@ -10,6 +11,7 @@ export default function ProductCountAndMore({
   mockDataLength,
   progress,
   handleShowMoreProduct,
+  disabled = false,
 }: ProductCountAndMoreItems) {
   return (
     <div className="flex flex-col w-[80%] md:w-1/5 gap-4 justify-center">
@@ -32,6 +34,7 @@ export default function ProductCountAndMore({
       {shownCount < mockDataLength && (
         <div className="flex w-full justify-center">
           <button
+            disabled={disabled}
             onClick={() => handleShowMoreProduct()}
             className=" uppercase cursor-pointer w-[80%]  border border-main px-4 py-3  tracking-[0.2rem] text-sm  font-light"
           >

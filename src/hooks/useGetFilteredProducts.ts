@@ -1,5 +1,9 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { getFilteredProducts, type ProductFilters } from "../api/getData";
+import { useInfiniteQuery, keepPreviousData } from "@tanstack/react-query";
+import {
+  getAllProducts,
+  getFilteredProducts,
+  type ProductFilters,
+} from "../api/getData";
 import { useSearchParams } from "react-router-dom";
 import type { Size } from "../types/product";
 
@@ -33,15 +37,25 @@ export function useGetFilteredProducts(pageSize: number, enabled = true) {
     maxPrice,
   };
 
+  const hasFilters =
+    !!filters.categories?.length ||
+    !!filters.colors?.length ||
+    !!filters.size ||
+    filters.minPrice !== undefined ||
+    filters.maxPrice !== undefined;
+
   return useInfiniteQuery({
     enabled,
+    placeholderData: keepPreviousData,
 
     queryKey: ["products", pageSize, filters],
 
     initialPageParam: 1,
 
     queryFn: ({ pageParam }) =>
-      getFilteredProducts({ pageSize, page: pageParam, filters }),
+      hasFilters
+        ? getFilteredProducts({ pageSize, page: pageParam, filters })
+        : getAllProducts({ pageSize, page: pageParam }),
 
     getNextPageParam: (lastPage, allPages, lastPageParam) => {
       const loadedCount = allPages.reduce(

@@ -7,7 +7,7 @@ import Loading from "../Loading";
 import DataError from "../DataError";
 
 export default function NewArrivals() {
-  const { data, isPending, isError, error } = useGetNewArrivals(4);
+  const { data, isPending, isError, error, refetch, isRefetching } = useGetNewArrivals(4);
 
   if (isPending) {
     return <Loading message="Loading New Arrivals" />;
@@ -16,6 +16,8 @@ export default function NewArrivals() {
   if (isError) {
     return (
       <DataError
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
         message={
           error.message ||
           "There is an error with getting the newest product list please refresh the page or try again later"

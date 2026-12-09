@@ -3,7 +3,7 @@ import { getSimilarProducts } from "../api/getSimilarProducts";
 import type { Product } from "../types/product";
 
 export function useGetSimilarProducts(productDetails: Product) {
-  const { data, isPending, isError, error } = useQuery({
+  const { data, isPending, isError, error, refetch, isRefetching } = useQuery({
     queryKey: [
       "similar-products",
       productDetails.id,
@@ -12,5 +12,5 @@ export function useGetSimilarProducts(productDetails: Product) {
     ],
     queryFn: () => getSimilarProducts(productDetails),
   });
-  return { data, isPending, isError, error };
+  return { data, isPending, isError, error, refetch, isRefetching };
 }

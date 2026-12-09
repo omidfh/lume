@@ -30,12 +30,16 @@ export default function FilterProduct({
     isPending: isGettingColors,
     isError,
     error,
+    refetch: refetchColors,
+    isRefetching: isRefetchingColors,
   } = useGetColor("colors");
   const {
     data: categories,
     isPending: isGettingCategories,
     isError: isError2,
     error: error2,
+    refetch: refetchCategories,
+    isRefetching: isRefetchingCategories,
   } = useGetCategories("category");
 
   const sizeParam = searchParams.get("size");
@@ -157,6 +161,8 @@ export default function FilterProduct({
   if (isError)
     return (
       <DataError
+        onRetry={() => void refetchColors()}
+        isRetrying={isRefetchingColors}
         message={
           error?.message || "there is a problem with getting colors list"
         }
@@ -165,6 +171,8 @@ export default function FilterProduct({
   if (isError2)
     return (
       <DataError
+        onRetry={() => void refetchCategories()}
+        isRetrying={isRefetchingCategories}
         message={
           error2?.message || "there is a problem with getting categories list"
         }

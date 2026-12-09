@@ -24,6 +24,8 @@ export default function Bag() {
     isPending: isStockPending,
     isError: isStockError,
     error: stockError,
+    refetch: refetchStock,
+    isRefetching: isStockRefetching,
   } = useGetInStockItems(productIds);
 
   const productQueries = useQueries({
@@ -36,6 +38,16 @@ export default function Bag() {
   const isPending = productQueries.some((query) => query.isPending);
   const isError = productQueries.some((query) => query.isError);
   const error = productQueries.find((query) => query.isError)?.error;
+
+  const isRefetching = isStockRefetching ||
+    productQueries.some((query) => query.isRefetching);
+
+  function refetch() {
+    if (isStockError) void refetchStock();
+    productQueries.forEach((query) => {
+      if (query.isError) void query.refetch();
+    });
+  }
 
   const products = productQueries.flatMap((query) =>
     query.data ? [query.data] : [],
@@ -75,6 +87,8 @@ export default function Bag() {
   if (bagItems.length > 0 && (isError || isStockError)) {
     return (
       <DataError
+        onRetry={refetch}
+        isRetrying={isRefetching}
         message={
           stockError?.message ||
           error?.message ||

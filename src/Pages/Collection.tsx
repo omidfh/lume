@@ -7,9 +7,7 @@ import { useState, useMemo } from "react";
 import ModalComponent from "../components/ModalComponent";
 import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
 import Loading from "../components/Loading";
-import { useGetProducts } from "../hooks/useGetProducts";
 import DataError from "../components/DataError";
-import { useSearchParams } from "react-router-dom";
 import { useGetFilteredProducts } from "../hooks/useGetFilteredProducts";
 
 export interface ProductTileView {
@@ -20,32 +18,26 @@ export interface ProductTileView {
 export default function Collection() {
   const [activeCols, setActiveCols] = useState(4);
   const [modalOpened, setModalOpened] = useState(false);
-  const [searchParams] = useSearchParams();
-  const hasFilters =
-    searchParams.has("categories") ||
-    searchParams.has("colors") ||
-    searchParams.has("size") ||
-    searchParams.has("minPrice") ||
-    searchParams.has("maxPrice");
-
-  const filteredQuery = useGetFilteredProducts(8, hasFilters);
-  const productsQuery = useGetProducts(8, !hasFilters);
 
   const {
     data,
     isPending,
     isError,
     error,
+    refetch,
+    isRefetching,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = hasFilters ? filteredQuery : productsQuery;
+    isPlaceholderData,
+  } = useGetFilteredProducts(8);
+
   const visibleProducts = data?.pages.flatMap((page) => page.data) ?? [];
   const shownCount = visibleProducts.length;
   const totalCount = data?.pages[0]?.allItemsLength ?? 0;
 
   function handleShowMoreProduct() {
-    if (!hasNextPage) {
+    if (!hasNextPage || isPlaceholderData || isFetchingNextPage) {
       return;
     } else {
       fetchNextPage();
@@ -86,6 +78,8 @@ export default function Collection() {
   if (isError) {
     return (
       <DataError
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
         message={
           error.message ||
           "There is an error with getting product list please refresh the page or try again later"
@@ -107,6 +101,14 @@ export default function Collection() {
           tileView={productViewTile}
           tileHandler={tileViewHandle}
         />
+        {isPlaceholderData && (
+          <p
+            role="status"
+            className="font-body text-center text-xs md:text-md uppercase tracking-[.2em] text-muted"
+          >
+            Updating products…
+          </p>
+        )}
 
         <div className="w-full flex flex-row gap-4 justify-between">
           <div className="w-1/5 max-w-[350px] hidden md:block">
@@ -137,6 +139,7 @@ export default function Collection() {
             shownCount={shownCount}
             mockDataLength={totalCount}
             handleShowMoreProduct={handleShowMoreProduct}
+            disabled={isPlaceholderData || isFetchingNextPage}
           />
         )}
       </div>

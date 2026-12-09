@@ -116,8 +116,9 @@ export function getAllNewProducts(items: {
   page: number;
 }): Promise<ProductsResponse> {
   return new Promise((resolve, reject) => {
+    const newProducts = mockData.filter((item) => item.isNew);
     const start = (items.page - 1) * items.pageSize;
-    const products = mockData.slice(start, start + items.pageSize);
+    const products = newProducts.slice(start, start + items.pageSize);
     setTimeout(() => {
       const shouldFail = Math.random() < 0.1;
       if (shouldFail) {
@@ -126,8 +127,8 @@ export function getAllNewProducts(items: {
       }
 
       resolve({
-        data: [...products.filter((item) => item.isNew)],
-        allItemsLength: mockData.filter((item) => item.isNew).length,
+        data: [...products],
+        allItemsLength: newProducts.length,
       });
     }, 2000);
   });

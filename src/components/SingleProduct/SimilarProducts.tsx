@@ -12,13 +12,19 @@ export interface SimilarProductsItems {
 export default function SimilarProducts({
   productDetails,
 }: SimilarProductsItems) {
-  const { data, isPending, isError, error } =
+  const { data, isPending, isError, error, refetch, isRefetching } =
     useGetSimilarProducts(productDetails);
 
   if (isPending) return <Loading message="Loading Similar Products" />;
 
   if (isError) {
-    return <DataError message={error?.message} />;
+    return (
+      <DataError
+        message={error?.message}
+        onRetry={refetch}
+        isRetrying={isRefetching}
+      />
+    );
   }
 
   if (!data?.length) return null;

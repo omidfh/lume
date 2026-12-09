@@ -19,6 +19,8 @@ export default function SingleProduct() {
     isPending,
     isError,
     error,
+    refetch,
+    isRefetching,
   } = useGetSingleProduct(productId);
 
   if (isPending) {
@@ -28,6 +30,8 @@ export default function SingleProduct() {
   if (isError || !productDetails) {
     return (
       <DataError
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
         message={
           error?.message ||
           "There is an error with getting product details please refresh the page or try again later"

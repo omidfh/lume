@@ -24,6 +24,8 @@ export default function BagItem({ itemData }: ItemData) {
     isPending,
     isError,
     error,
+    refetch,
+    isRefetching,
   } = useGetSingleProduct(itemData.id);
 
   function handleRemoveItem() {
@@ -54,6 +56,8 @@ export default function BagItem({ itemData }: ItemData) {
   if (isError || !productDetails) {
     return (
       <DataError
+        onRetry={() => void refetch()}
+        isRetrying={isRefetching}
         message={
           error?.message ||
           "There is an error with getting product details please refresh the page or try again later"
