@@ -55,7 +55,7 @@ export default function MainHeader() {
             <p>SAVED [ {savedCount.length} ]</p>
           </Link>
           <Link
-            to={"/" + path.split("/")[1] === "/bad" ? "#" : "/bag"}
+            to={"/" + path.split("/")[1] === "/bag" ? "#" : "/bag"}
             className={`${
               "/" + path.split("/")[1] === "/bag" ? "font-bold " : ""
             } flex  md:gap-2 cursor-pointer items-center text-muted w-1/3`}
