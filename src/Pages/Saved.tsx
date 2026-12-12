@@ -3,10 +3,53 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../components/ProductCard";
 import { useSaved } from "../store/savedStore";
 import { Link } from "react-router-dom";
+import { useQueries } from "@tanstack/react-query";
+import { getSingleProduct } from "../api/getData";
+import DataError from "../components/DataError";
+import Loading from "../components/Loading";
 
 export default function Saved() {
   const { pathname } = window.location;
   const savedItems = useSaved((state) => state.items);
+
+  const productQueries = useQueries({
+    queries: savedItems.map((id) => ({
+      queryKey: ["singleProduct", id],
+      queryFn: () => getSingleProduct(id),
+    })),
+  });
+
+  const isPending = productQueries.some((query) => query.isPending);
+  const isError = productQueries.some((query) => query.isError);
+  const error = productQueries.find((query) => query.isError)?.error;
+  const isRefetching = productQueries.some((query) => query.isRefetching);
+
+  function refetch() {
+    productQueries.forEach((query) => {
+      if (query.isError) void query.refetch();
+    });
+  }
+
+  const products = productQueries.flatMap((query) =>
+    query.data ? [query.data] : [],
+  );
+
+  if (savedItems.length > 0 && isPending) {
+    return <Loading message="Loading Product Details" />;
+  }
+
+  if (savedItems.length > 0 && isError) {
+    return (
+      <DataError
+        onRetry={refetch}
+        isRetrying={isRefetching}
+        message={
+          error?.message ||
+          "There is an error with getting saved details please refresh the page or try again later"
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4 text-main tracking-[.2rem]">
@@ -47,7 +90,7 @@ export default function Saved() {
         </div>
       ) : (
         <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-4">
-          {savedItems.map((item) => (
+          {products.map((item) => (
             <div key={item.id} className="min-w-0 flex flex-col gap-4">
               <ProductCard data={item} fullWidth />
               <Link

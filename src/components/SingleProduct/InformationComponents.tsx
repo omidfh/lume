@@ -19,7 +19,7 @@ export default function InformationComponents({
   const addToBag = useBag((state) => state.addItem);
 
   const isSaved = useSaved((state) =>
-    state.items.some((item) => item.id === productDetails.id),
+    state.items.some((item) => item === productDetails.id),
   );
 
   const addToSaved = useSaved((state) => state.addItem);
@@ -27,10 +27,10 @@ export default function InformationComponents({
 
   function handleAddToSaved() {
     if (isSaved) {
-      removeFromSaved(productDetails);
+      removeFromSaved(productDetails.id);
       toast.success("Item Removed From Saved");
     } else {
-      addToSaved(productDetails);
+      addToSaved(productDetails.id);
       toast.success("Item Added to Saved");
     }
   }
@@ -141,11 +141,19 @@ export default function InformationComponents({
           onClick={handleAddToSaved}
           className={` flex justify-center items-center w-10 h-10 md:w-20 md:h-20 border shrink-0 ${isSaved ? "bg-surface2 text-main2 hover:bg-surface hover:text-main" : "hover:bg-surface2 hover:text-main2"} hover:bg-surface2 hover:text-main2 transition-all duration-150 ease-in-out cursor-pointer`}
         >
-          <SlHeart aria-hidden="true" focusable="false" className="flex text-md md:text-xl" />
+          <SlHeart
+            aria-hidden="true"
+            focusable="false"
+            className="flex text-md md:text-xl"
+          />
         </button>
       </div>
       <div className="flex items-center gap-2 border border-border p-2 md:border-0">
-        <BsTruck aria-hidden="true" focusable="false" className="text-[2rem] md:text-[2.5rem] font-thin" />
+        <BsTruck
+          aria-hidden="true"
+          focusable="false"
+          className="text-[2rem] md:text-[2.5rem] font-thin"
+        />
         <p className="hidden md:block text-sm font-thin">
           Complimentary shipping on orders over $250. Delivered via
           carbon-neutral white-glove courier. Free archival returns within 14
