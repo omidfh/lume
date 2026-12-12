@@ -4,20 +4,19 @@ import ProductCard from "../components/ProductCard";
 import { useSaved } from "../store/savedStore";
 import { Link } from "react-router-dom";
 import { useQueries } from "@tanstack/react-query";
-import { getSingleProduct } from "../api/getData";
 import DataError from "../components/DataError";
 import Loading from "../components/Loading";
+import { singleProductOptions } from "../hooks/useGetSingleProduct";
 
 export default function Saved() {
   const { pathname } = window.location;
   const savedItems = useSaved((state) => state.items);
 
   const productQueries = useQueries({
-    queries: savedItems.map((id) => ({
-      queryKey: ["singleProduct", id],
-      queryFn: () => getSingleProduct(id),
-    })),
+    queries: savedItems.map((id) => singleProductOptions(id)),
   });
+
+  console.log(productQueries);
 
   const isPending = productQueries.some((query) => query.isPending);
   const isError = productQueries.some((query) => query.isError);

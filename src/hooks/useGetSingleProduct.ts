@@ -1,10 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
-import { getSingleProduct } from "../api/getData";
+import { getSingleProduct, NotFoundError } from "../api/getData";
 
-export function useGetSingleProduct(id: string) {
-  const { data, isPending, isError, error, refetch, isRefetching } = useQuery({
+import { queryOptions } from "@tanstack/react-query";
+
+export function singleProductOptions(id: string) {
+  return queryOptions({
     queryKey: ["singleProduct", id],
     queryFn: () => getSingleProduct(id),
+    retry: (failureCount, error) => {
+      if (error instanceof NotFoundError) return false;
+      return failureCount < 3;
+    },
   });
-  return { data, isPending, isError, error, refetch, isRefetching };
 }

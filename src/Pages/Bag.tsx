@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useQueries } from "@tanstack/react-query";
-import { getSingleProduct } from "../api/getData";
+import { singleProductOptions } from "../hooks/useGetSingleProduct";
 
 export default function Bag() {
   const { pathname } = window.location;
@@ -19,10 +19,7 @@ export default function Bag() {
   const productIds = [...new Set(bagItems.map((item) => item.id))];
 
   const productQueries = useQueries({
-    queries: productIds.map((id) => ({
-      queryKey: ["singleProduct", id],
-      queryFn: () => getSingleProduct(id),
-    })),
+    queries: productIds.map((id) => singleProductOptions(id)),
   });
 
   const isPending = productQueries.some((query) => query.isPending);

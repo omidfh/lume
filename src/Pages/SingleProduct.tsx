@@ -5,7 +5,8 @@ import ImagesComponents from "../components/SingleProduct/ImagesComponents";
 import InformationComponents from "../components/SingleProduct/InformationComponents";
 import MiddleTextComponent from "../components/SingleProduct/MiddleTextComponent";
 import SimilarProducts from "../components/SingleProduct/SimilarProducts";
-import { useGetSingleProduct } from "../hooks/useGetSingleProduct";
+import { singleProductOptions } from "../hooks/useGetSingleProduct";
+import { useQuery } from "@tanstack/react-query";
 
 export default function SingleProduct() {
   const { pathname } = window.location;
@@ -21,7 +22,7 @@ export default function SingleProduct() {
     error,
     refetch,
     isRefetching,
-  } = useGetSingleProduct(productId);
+  } = useQuery(singleProductOptions(productId));
 
   if (isPending) {
     return <Loading message="Loading Product Details" />;
