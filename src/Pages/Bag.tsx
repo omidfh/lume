@@ -9,6 +9,7 @@ import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useQueries } from "@tanstack/react-query";
 import { singleProductOptions } from "../hooks/useGetSingleProduct";
+import { NotFoundError } from "../api/getData";
 
 export default function Bag() {
   const { pathname } = window.location;
@@ -42,21 +43,26 @@ export default function Bag() {
     .filter((product) => product.inStock === false)
     .map((item) => item.id);
 
+  const notFoundIds = productIds.filter(
+    (_, index) => productQueries[index].error instanceof NotFoundError,
+  );
+
   useEffect(() => {
-    if (!outOfStocks.length) return;
+    const unavailableIds = [...outOfStocks, ...notFoundIds];
+    if (!unavailableIds.length) return;
     // Read the current store so a repeated effect does not remove items twice.
     const unavailableItems = useBag
       .getState()
-      .items.filter((item) => outOfStocks.includes(item.id));
+      .items.filter((item) => unavailableIds.includes(item.id));
 
     if (!unavailableItems.length) return;
 
     unavailableItems.forEach(removeItemFunction);
-    toast("Out-of-stock items were removed from your bag.", {
+    toast("Unavailable items were removed from your bag", {
       id: "bag-out-of-stock",
       duration: 5000,
     });
-  }, [removeItemFunction, outOfStocks]);
+  }, [removeItemFunction, notFoundIds, outOfStocks]);
 
   const bagCount = bagItems.reduce((acc, cur) => acc + cur.quantity, 0);
 

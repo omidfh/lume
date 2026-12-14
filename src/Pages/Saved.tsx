@@ -16,8 +16,6 @@ export default function Saved() {
     queries: savedItems.map((id) => singleProductOptions(id)),
   });
 
-  console.log(productQueries);
-
   const isPending = productQueries.some((query) => query.isPending);
   const isError = productQueries.some((query) => query.isError);
   const error = productQueries.find((query) => query.isError)?.error;
