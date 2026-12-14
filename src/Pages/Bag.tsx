@@ -24,8 +24,11 @@ export default function Bag() {
   });
 
   const isPending = productQueries.some((query) => query.isPending);
-  const isError = productQueries.some((query) => query.isError);
-  const error = productQueries.find((query) => query.isError)?.error;
+  const realErrorQuery = productQueries.find(
+    (query) => query.isError && !(query.error instanceof NotFoundError),
+  );
+  const isError = realErrorQuery !== undefined;
+  const error = realErrorQuery?.error;
 
   const isRefetching = productQueries.some((query) => query.isRefetching);
 

@@ -7,18 +7,25 @@ import { useQueries } from "@tanstack/react-query";
 import DataError from "../components/DataError";
 import Loading from "../components/Loading";
 import { singleProductOptions } from "../hooks/useGetSingleProduct";
+import { NotFoundError } from "../api/getData";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
 
 export default function Saved() {
   const { pathname } = window.location;
   const savedItems = useSaved((state) => state.items);
+  const removeItemFunction = useSaved((state) => state.removeItem);
 
   const productQueries = useQueries({
     queries: savedItems.map((id) => singleProductOptions(id)),
   });
 
   const isPending = productQueries.some((query) => query.isPending);
-  const isError = productQueries.some((query) => query.isError);
-  const error = productQueries.find((query) => query.isError)?.error;
+  const realErrorQuery = productQueries.find(
+    (query) => query.isError && !(query.error instanceof NotFoundError),
+  );
+  const isError = realErrorQuery !== undefined;
+  const error = realErrorQuery?.error;
   const isRefetching = productQueries.some((query) => query.isRefetching);
 
   function refetch() {
@@ -30,6 +37,20 @@ export default function Saved() {
   const products = productQueries.flatMap((query) =>
     query.data ? [query.data] : [],
   );
+
+  const notFoundIds = savedItems.filter(
+    (_, index) => productQueries[index].error instanceof NotFoundError,
+  );
+
+  useEffect(() => {
+    if (!notFoundIds.length) return;
+
+    notFoundIds.forEach(removeItemFunction);
+    toast("Unavailable items were removed from your Saved list", {
+      id: "saved-unavailable",
+      duration: 5000,
+    });
+  }, [removeItemFunction, notFoundIds]);
 
   if (savedItems.length > 0 && isPending) {
     return <Loading message="Loading Product Details" />;
