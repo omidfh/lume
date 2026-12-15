@@ -6,28 +6,29 @@ import {
 } from "../api/getData";
 import { useSearchParams } from "react-router-dom";
 import type { Size } from "../types/product";
+import { parsePrice } from "../tools/parsePrice";
 
+export function isSize(value: string | undefined): value is Size {
+  return (
+    value === "XS" ||
+    value === "S" ||
+    value === "M" ||
+    value === "L" ||
+    value === "XL" ||
+    value === "XXL"
+  );
+}
 export function useGetFilteredProducts(pageSize: number, enabled = true) {
   const [searchParams] = useSearchParams();
   const min = searchParams.get("minPrice");
   const max = searchParams.get("maxPrice");
 
-  function isSize(value: string | undefined): value is Size {
-    return (
-      value === "XS" ||
-      value === "S" ||
-      value === "M" ||
-      value === "L" ||
-      value === "XL" ||
-      value === "XXL"
-    );
-  }
-
   const sizeParam = searchParams.get("size")?.toUpperCase();
   const size = isSize(sizeParam) ? sizeParam : undefined;
 
-  const minPrice = min !== null ? Number(min) : undefined;
-  const maxPrice = max !== null ? Number(max) : undefined;
+  const minPrice = parsePrice(min);
+
+  const maxPrice = parsePrice(max);
 
   const filters: ProductFilters = {
     categories: searchParams.getAll("categories"),

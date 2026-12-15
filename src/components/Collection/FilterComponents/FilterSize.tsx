@@ -27,7 +27,7 @@ export default function FilterSize({
             });
           }}
           className={`border border-border shrink-0 w-[55px] h-[55px] flex flex-col justify-center uppercase text-sm cursor-pointer ${
-            filterValues.size?.toLowerCase() === item.name
+            filterValues.size === item.name
               ? "bg-surface2 text-main2"
               : "bg-bg2 text-main"
           }`}

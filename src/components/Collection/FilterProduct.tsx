@@ -4,7 +4,7 @@ import FilterItems from "./FilterComponents/FilterItems";
 import FilterSize from "./FilterComponents/FilterSize";
 import PriceFilter from "./FilterComponents/PriceFilter";
 import { productSizes } from "../../tools/ProductSizes";
-import type { Prices, Size } from "../../types/product";
+import type { Prices } from "../../types/product";
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { ProductFilters } from "../../api/getData";
@@ -15,6 +15,8 @@ import {
 } from "../../hooks/useGetColorOrCategories";
 import Loading from "../Loading";
 import DataError from "../DataError";
+import { isSize } from "../../hooks/useGetFilteredProducts";
+import { parsePrice } from "../../tools/parsePrice";
 
 export default function FilterProduct({
   closeModal,
@@ -42,23 +44,20 @@ export default function FilterProduct({
     isRefetching: isRefetchingCategories,
   } = useGetCategories("category");
 
-  const sizeParam = searchParams.get("size");
+  const sizeParam = searchParams.get("size")?.toUpperCase();
+  const size = isSize(sizeParam) ? sizeParam : undefined;
 
   const appliedFilters: ProductFilters = {
     categories: searchParams.getAll("categories"),
     colors: searchParams.getAll("colors"),
-    size: productSizes.find((item) => item.name === sizeParam)?.name,
-    minPrice: min !== null ? Number(min) : undefined,
-    maxPrice: max !== null ? Number(max) : undefined,
+    size: size,
+    minPrice: parsePrice(min),
+    maxPrice: parsePrice(max),
   };
 
-  const [filterValues, setFilterValues] = useState<ProductFilters>({
-    categories: searchParams.getAll("categories") || [],
-    colors: searchParams.getAll("colors") || [],
-    minPrice: min !== null ? Number(min) : undefined,
-    maxPrice: max !== null ? Number(max) : undefined,
-    size: (searchParams.get("size") as Size) || "",
-  });
+  const [filterValues, setFilterValues] = useState<ProductFilters>(
+    () => appliedFilters,
+  );
 
   function handleSubmitFilter() {
     setSearchParams((previous) => {
@@ -135,11 +134,20 @@ export default function FilterProduct({
   ];
 
   function handleClearFilter() {
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.delete("categories");
+      next.delete("colors");
+      next.delete("size");
+      next.delete("minPrice");
+      next.delete("maxPrice");
+      return next;
+    });
     setFilterValues({
       categories: [],
       colors: [],
+      size: "",
     });
-    setSearchParams({});
   }
 
   const hasChanges =

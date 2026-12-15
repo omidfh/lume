@@ -17,7 +17,14 @@ export default function SortAndView({
   const [, setSearchParams] = useSearchParams();
 
   function handleChangeSort(value: string) {
-    setSearchParams({ sort: value });
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+
+      next.delete("sort");
+      next.append("sort", value);
+
+      return next;
+    });
   }
 
   return (
