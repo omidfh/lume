@@ -47,9 +47,10 @@ export default function Saved() {
 
   useEffect(() => {
     const unavailableIds = [...notFoundIdsKey.split(",")];
-    if (!unavailableIds.length) return;
+    const filteredIds = unavailableIds.filter((id) => id !== "");
+    if (!filteredIds.length) return;
 
-    unavailableIds.forEach(removeItemFunction);
+    filteredIds.forEach(removeItemFunction);
     toast("Unavailable items were removed from your Saved list", {
       id: "saved-unavailable",
       duration: 5000,
