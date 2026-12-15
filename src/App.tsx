@@ -1,5 +1,5 @@
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import Home from "./Pages/Home";
+import NotFound from "./Pages/NotFound";
 import MainLayout from "./MainLayout";
 import routes from "./routes/routes";
 import SingleProduct from "./Pages/SingleProduct";
@@ -22,7 +22,7 @@ function App() {
             <Route path={"collection/:id"} element={<SingleProduct />} />
             <Route path={"/saved"} element={<Saved />} />
             <Route path={"/bag"} element={<Bag />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
         <Toaster
