@@ -50,22 +50,29 @@ export default function Bag() {
     (_, index) => productQueries[index].error instanceof NotFoundError,
   );
 
+  const outOfStockKey = outOfStocks.join(",");
+  const notFoundIdsKey = notFoundIds.join(",");
+
   useEffect(() => {
-    const unavailableIds = [...outOfStocks, ...notFoundIds];
-    if (!unavailableIds.length) return;
+    const unavailableIds = [
+      ...outOfStockKey.split(","),
+      ...notFoundIdsKey.split(","),
+    ];
+    const filteredIds = unavailableIds.filter((id) => id !== "");
+    if (!filteredIds.length) return;
     // Read the current store so a repeated effect does not remove items twice.
     const unavailableItems = useBag
       .getState()
-      .items.filter((item) => unavailableIds.includes(item.id));
+      .items.filter((item) => filteredIds.includes(item.id));
 
     if (!unavailableItems.length) return;
 
     unavailableItems.forEach(removeItemFunction);
     toast("Unavailable items were removed from your bag", {
-      id: "bag-out-of-stock",
+      id: "bag-unavailable-items",
       duration: 5000,
     });
-  }, [removeItemFunction, notFoundIds, outOfStocks]);
+  }, [removeItemFunction, outOfStockKey, notFoundIdsKey]);
 
   const bagCount = bagItems.reduce((acc, cur) => acc + cur.quantity, 0);
 
