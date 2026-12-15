@@ -2,7 +2,7 @@ import BreadCrumb from "../components/BreadCrumb";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import ProductCard from "../components/ProductCard";
 import { useSaved } from "../store/savedStore";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useQueries } from "@tanstack/react-query";
 import DataError from "../components/DataError";
 import Loading from "../components/Loading";
@@ -12,7 +12,8 @@ import { useEffect } from "react";
 import toast from "react-hot-toast";
 
 export default function Saved() {
-  const { pathname } = window.location;
+  const location = useLocation();
+
   const savedItems = useSaved((state) => state.items);
   const removeItemFunction = useSaved((state) => state.removeItem);
 
@@ -72,7 +73,7 @@ export default function Saved() {
   return (
     <div className="flex flex-col gap-4 text-main tracking-[.2rem]">
       <div className="flex justify-center">
-        <BreadCrumb path={pathname} />
+        <BreadCrumb path={location.pathname} />
       </div>
 
       <div className="flex justify-between items-center w-full ">

@@ -10,9 +10,10 @@ import DataError from "../components/DataError";
 import { useQueries } from "@tanstack/react-query";
 import { singleProductOptions } from "../hooks/useGetSingleProduct";
 import { NotFoundError } from "../api/getData";
+import { useLocation } from "react-router-dom";
 
 export default function Bag() {
-  const { pathname } = window.location;
+  const location = useLocation();
 
   const bagItems = useBag((state) => state.items);
   const removeItemFunction = useBag((state) => state.removeItem);
@@ -102,7 +103,7 @@ export default function Bag() {
     <>
       <div className="flex flex-col gap-4 text-main font-body tracking-[.2rem]">
         <div className="flex justify-center">
-          <BreadCrumb path={pathname} />
+          <BreadCrumb path={location.pathname} />
         </div>
         {!bagItems.length ? (
           <div className="flex justify-center items-center h-[60dvh]">
