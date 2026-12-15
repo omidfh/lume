@@ -9,6 +9,7 @@ import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
 import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useGetFilteredProducts } from "../hooks/useGetFilteredProducts";
+import { useLocation } from "react-router-dom";
 
 export interface ProductTileView {
   value: number;
@@ -69,7 +70,7 @@ export default function Collection() {
     [activeCols],
   );
 
-  const { pathname } = window.location;
+  const location = useLocation();
 
   if (isPending) {
     return <Loading message="Loading the collection" />;
@@ -91,7 +92,7 @@ export default function Collection() {
   return (
     <>
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">
-        <BreadCrumb path={pathname} />
+        <BreadCrumb path={location.pathname} />
 
         <CollectionHeader collectionView="COLLECTION" />
 

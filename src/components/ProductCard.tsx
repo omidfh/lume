@@ -16,7 +16,7 @@ export default function ProductCard({
   fullWidth = false,
 }: ProductCardItems) {
   const isSaved = useSaved((state) =>
-    state.items.some((item) => item.id === data.id),
+    state.items.some((item) => item === data.id),
   );
   const addToSaved = useSaved((state) => state.addItem);
   const removeFromSaved = useSaved((state) => state.removeItem);
@@ -24,10 +24,10 @@ export default function ProductCard({
   function handleAddToSaved(e: MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
     if (isSaved) {
-      removeFromSaved(data);
+      removeFromSaved(data.id);
       toast.success("Item Removed From Saved");
     } else {
-      addToSaved(data);
+      addToSaved(data.id);
       toast.success("Item Added to Saved");
     }
   }
@@ -84,9 +84,17 @@ export default function ProductCard({
         className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center bg-surface text-main cursor-pointer md:h-12 md:w-12"
       >
         {isSaved ? (
-          <ImHeart aria-hidden="true" focusable="false" className="text-md md:text-xl" />
+          <ImHeart
+            aria-hidden="true"
+            focusable="false"
+            className="text-md md:text-xl"
+          />
         ) : (
-          <SlHeart aria-hidden="true" focusable="false" className="text-md md:text-xl" />
+          <SlHeart
+            aria-hidden="true"
+            focusable="false"
+            className="text-md md:text-xl"
+          />
         )}
       </button>
     </div>

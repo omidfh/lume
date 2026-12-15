@@ -5,9 +5,10 @@ import { useBag } from "../../store/cartStore";
 import toast from "react-hot-toast";
 import { useState } from "react";
 import ModalComponent from "../ModalComponent";
-import { useGetSingleProduct } from "../../hooks/useGetSingleProduct";
+import { singleProductOptions } from "../../hooks/useGetSingleProduct";
 import Loading from "../Loading";
 import DataError from "../DataError";
+import { useQuery } from "@tanstack/react-query";
 
 interface ItemData {
   itemData: Bag;
@@ -26,7 +27,7 @@ export default function BagItem({ itemData }: ItemData) {
     error,
     refetch,
     isRefetching,
-  } = useGetSingleProduct(itemData.id);
+  } = useQuery(singleProductOptions(itemData.id));
 
   function handleRemoveItem() {
     setModalOpened(true);

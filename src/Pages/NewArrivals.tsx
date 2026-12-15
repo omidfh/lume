@@ -7,6 +7,7 @@ import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
 import { useGetNewArrivals } from "../hooks/useGetNewArrivals";
 import Loading from "../components/Loading";
 import DataError from "../components/DataError";
+import { useLocation } from "react-router-dom";
 
 export default function NewArrivals() {
   const [activeCols, setActiveCols] = useState(4);
@@ -56,7 +57,7 @@ export default function NewArrivals() {
     [activeCols],
   );
 
-  const { pathname } = window.location;
+  const location = useLocation();
 
   if (isPending) {
     return <Loading message="Loading New Arrivals" />;
@@ -77,7 +78,7 @@ export default function NewArrivals() {
   return (
     <>
       <div className="flex  flex-col gap-8 w-full text-main justify-between items-center py-8">
-        <BreadCrumb path={pathname} />
+        <BreadCrumb path={location.pathname} />
 
         <CollectionHeader />
 

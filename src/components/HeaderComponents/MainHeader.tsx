@@ -2,10 +2,11 @@ import { SlBag, SlHeart } from "react-icons/sl";
 import routes from "../../routes/routes";
 import { useBag } from "../../store/cartStore";
 import { useSaved } from "../../store/savedStore";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function MainHeader() {
-  const path = window.location.pathname;
+  const location = useLocation();
+
   const bagItems = useBag((state) => state.items);
   const savedCount = useSaved((state) => state.items);
 
@@ -20,7 +21,9 @@ export default function MainHeader() {
             <Link
               to={item.url}
               className={`${
-                "/" + path.split("/")[1] === item.url ? "font-bold " : ""
+                "/" + location.pathname.split("/")[1] === item.url
+                  ? "font-bold "
+                  : ""
               } uppercase`}
             >
               {item.name}
@@ -46,18 +49,26 @@ export default function MainHeader() {
       <div className="flex w-1/3 justify-between  tracking-[.2rem]">
         <div className="flex w-full justify-evenly gap-2 items-center">
           <Link
-            to={"/" + path.split("/")[1] === "/saved" ? "#" : "/saved"}
+            to={
+              "/" + location.pathname.split("/")[1] === "/saved"
+                ? "#"
+                : "/saved"
+            }
             className={`${
-              "/" + path.split("/")[1] === "/saved" ? "font-bold " : ""
+              "/" + location.pathname.split("/")[1] === "/saved"
+                ? "font-bold "
+                : ""
             } flex  md:gap-2 cursor-pointer items-center text-muted w-1/3`}
           >
             <SlHeart aria-hidden="true" focusable="false" className="" />
             <p>SAVED [ {savedCount.length} ]</p>
           </Link>
           <Link
-            to={"/" + path.split("/")[1] === "/bad" ? "#" : "/bag"}
+            to={"/" + location.pathname.split("/")[1] === "/bag" ? "#" : "/bag"}
             className={`${
-              "/" + path.split("/")[1] === "/bag" ? "font-bold " : ""
+              "/" + location.pathname.split("/")[1] === "/bag"
+                ? "font-bold "
+                : ""
             } flex  md:gap-2 cursor-pointer items-center text-muted w-1/3`}
           >
             <SlBag aria-hidden="true" focusable="false" />

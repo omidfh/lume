@@ -8,42 +8,32 @@ import toast from "react-hot-toast";
 import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useQueries } from "@tanstack/react-query";
-import { getSingleProduct } from "../api/getData";
-import { useGetInStockItems } from "../hooks/useGetInStockItems";
+import { singleProductOptions } from "../hooks/useGetSingleProduct";
+import { NotFoundError } from "../api/getData";
+import { useLocation } from "react-router-dom";
 
 export default function Bag() {
-  const { pathname } = window.location;
+  const location = useLocation();
 
   const bagItems = useBag((state) => state.items);
   const removeItemFunction = useBag((state) => state.removeItem);
 
   const productIds = [...new Set(bagItems.map((item) => item.id))];
 
-  const {
-    data: outOfStockIds,
-    isPending: isStockPending,
-    isError: isStockError,
-    error: stockError,
-    refetch: refetchStock,
-    isRefetching: isStockRefetching,
-  } = useGetInStockItems(productIds);
-
   const productQueries = useQueries({
-    queries: productIds.map((id) => ({
-      queryKey: ["singleProduct", id],
-      queryFn: () => getSingleProduct(id),
-    })),
+    queries: productIds.map((id) => singleProductOptions(id)),
   });
 
   const isPending = productQueries.some((query) => query.isPending);
-  const isError = productQueries.some((query) => query.isError);
-  const error = productQueries.find((query) => query.isError)?.error;
+  const realErrorQuery = productQueries.find(
+    (query) => query.isError && !(query.error instanceof NotFoundError),
+  );
+  const isError = realErrorQuery !== undefined;
+  const error = realErrorQuery?.error;
 
-  const isRefetching =
-    isStockRefetching || productQueries.some((query) => query.isRefetching);
+  const isRefetching = productQueries.some((query) => query.isRefetching);
 
   function refetch() {
-    if (isStockError) void refetchStock();
     productQueries.forEach((query) => {
       if (query.isError) void query.refetch();
     });
@@ -53,27 +43,37 @@ export default function Bag() {
     query.data ? [query.data] : [],
   );
 
+  const outOfStocks = products
+    .filter((product) => product.inStock === false)
+    .map((item) => item.id);
+
+  const notFoundIds = productIds.filter(
+    (_, index) => productQueries[index].error instanceof NotFoundError,
+  );
+
+  const outOfStockKey = outOfStocks.join(",");
+  const notFoundIdsKey = notFoundIds.join(",");
+
   useEffect(() => {
-    if (isStockPending || isStockError || !outOfStockIds) return;
+    const unavailableIds = [
+      ...outOfStockKey.split(","),
+      ...notFoundIdsKey.split(","),
+    ];
+    const filteredIds = unavailableIds.filter((id) => id !== "");
+    if (!filteredIds.length) return;
     // Read the current store so a repeated effect does not remove items twice.
     const unavailableItems = useBag
       .getState()
-      .items.filter((item) => outOfStockIds.includes(item.id));
+      .items.filter((item) => filteredIds.includes(item.id));
 
-    if (unavailableItems.length === 0) return;
+    if (!unavailableItems.length) return;
 
     unavailableItems.forEach(removeItemFunction);
-    toast("Out-of-stock items were removed from your bag.", {
-      id: "bag-out-of-stock",
+    toast("Unavailable items were removed from your bag", {
+      id: "bag-unavailable-items",
       duration: 5000,
     });
-  }, [
-    bagItems,
-    removeItemFunction,
-    outOfStockIds,
-    isStockPending,
-    isStockError,
-  ]);
+  }, [removeItemFunction, outOfStockKey, notFoundIdsKey]);
 
   const bagCount = bagItems.reduce((acc, cur) => acc + cur.quantity, 0);
 
@@ -82,17 +82,16 @@ export default function Bag() {
     return acc + (product?.price ?? 0) * item.quantity;
   }, 0);
 
-  if (bagItems.length > 0 && (isPending || isStockPending)) {
+  if (bagItems.length > 0 && isPending) {
     return <Loading message="Loading Product Details" />;
   }
 
-  if (bagItems.length > 0 && (isError || isStockError)) {
+  if (bagItems.length > 0 && isError) {
     return (
       <DataError
         onRetry={refetch}
         isRetrying={isRefetching}
         message={
-          stockError?.message ||
           error?.message ||
           "There is an error with getting bag details please refresh the page or try again later"
         }
@@ -104,7 +103,7 @@ export default function Bag() {
     <>
       <div className="flex flex-col gap-4 text-main font-body tracking-[.2rem]">
         <div className="flex justify-center">
-          <BreadCrumb path={pathname} />
+          <BreadCrumb path={location.pathname} />
         </div>
         {!bagItems.length ? (
           <div className="flex justify-center items-center h-[60dvh]">

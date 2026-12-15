@@ -1,6 +1,8 @@
 import { mockData } from "../fakeData/data";
 import type { Product, Size } from "../types/product";
 
+export class NotFoundError extends Error {}
+
 export type ProductFilters = {
   categories?: string[];
   colors?: string[];
@@ -52,8 +54,12 @@ export function getSingleProduct(id: string): Promise<Product> {
     setTimeout(() => {
       const foundProduct = mockData.find((item) => item.id === id);
       const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
-      if (shouldFail || !foundProduct) {
+      if (shouldFail) {
         reject(new Error("Failed to load products"));
+        return;
+      }
+      if (!foundProduct) {
+        reject(new NotFoundError("product not found"));
         return;
       }
 

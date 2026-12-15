@@ -1,14 +1,15 @@
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import DataError from "../components/DataError";
 import Loading from "../components/Loading";
 import ImagesComponents from "../components/SingleProduct/ImagesComponents";
 import InformationComponents from "../components/SingleProduct/InformationComponents";
 import MiddleTextComponent from "../components/SingleProduct/MiddleTextComponent";
 import SimilarProducts from "../components/SingleProduct/SimilarProducts";
-import { useGetSingleProduct } from "../hooks/useGetSingleProduct";
+import { singleProductOptions } from "../hooks/useGetSingleProduct";
+import { useQuery } from "@tanstack/react-query";
 
 export default function SingleProduct() {
-  const { pathname } = window.location;
+  const location = useLocation();
 
   const params = useParams();
 
@@ -21,7 +22,7 @@ export default function SingleProduct() {
     error,
     refetch,
     isRefetching,
-  } = useGetSingleProduct(productId);
+  } = useQuery(singleProductOptions(productId));
 
   if (isPending) {
     return <Loading message="Loading Product Details" />;
@@ -43,11 +44,14 @@ export default function SingleProduct() {
   return (
     <div className=":flex flex-col gap-12 text-main tracking-[.2rem]">
       <div className="flex flex-col md:flex-row gap-6 justify-between w-full font-body text-main tracking-[.2rem]">
-        <ImagesComponents productDetails={productDetails} pathName={pathname} />
+        <ImagesComponents
+          productDetails={productDetails}
+          pathName={location.pathname}
+        />
 
         <InformationComponents
           productDetails={productDetails}
-          pathName={pathname}
+          pathName={location.pathname}
         />
       </div>
       <MiddleTextComponent />
