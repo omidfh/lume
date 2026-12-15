@@ -4,7 +4,6 @@ import type { Dispatch, SetStateAction } from "react";
 interface FilterItemsTypes {
   title: string;
   quantity: number;
-  color?: string;
   setFilterValues: Dispatch<SetStateAction<ProductFilters>>;
   filterValues: ProductFilters;
   nameValue: "categories" | "colors";

@@ -43,15 +43,18 @@ export default function Saved() {
     (_, index) => productQueries[index].error instanceof NotFoundError,
   );
 
-  useEffect(() => {
-    if (!notFoundIds.length) return;
+  const notFoundIdsKey = notFoundIds.join(",");
 
-    notFoundIds.forEach(removeItemFunction);
+  useEffect(() => {
+    const unavailableIds = [...notFoundIdsKey.split(",")];
+    if (!unavailableIds.length) return;
+
+    unavailableIds.forEach(removeItemFunction);
     toast("Unavailable items were removed from your Saved list", {
       id: "saved-unavailable",
       duration: 5000,
     });
-  }, [removeItemFunction, notFoundIds]);
+  }, [removeItemFunction, notFoundIdsKey]);
 
   if (savedItems.length > 0 && isPending) {
     return <Loading message="Loading Product Details" />;

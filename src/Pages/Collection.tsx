@@ -9,7 +9,7 @@ import ProductCountAndMore from "../components/Collection/ProductCountAndMore";
 import Loading from "../components/Loading";
 import DataError from "../components/DataError";
 import { useGetFilteredProducts } from "../hooks/useGetFilteredProducts";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 export interface ProductTileView {
   value: number;
@@ -19,6 +19,10 @@ export interface ProductTileView {
 export default function Collection() {
   const [activeCols, setActiveCols] = useState(4);
   const [modalOpened, setModalOpened] = useState(false);
+  const [searchParams] = useSearchParams();
+  const filterParams = new URLSearchParams(searchParams);
+  filterParams.delete("sort");
+  const filterKey = filterParams.toString();
 
   const {
     data,
@@ -113,7 +117,7 @@ export default function Collection() {
 
         <div className="w-full flex flex-row gap-4 justify-between">
           <div className="w-1/5 max-w-[350px] hidden md:block">
-            <FilterProduct closeModal={modalHandler} />
+            <FilterProduct key={filterKey} closeModal={modalHandler} />
           </div>
           {!visibleProducts.length ? (
             <div className="w-full flex justify-center items-center">
@@ -146,7 +150,7 @@ export default function Collection() {
       </div>
       {modalOpened && (
         <ModalComponent close={modalHandler} isFilter={true}>
-          <FilterProduct closeModal={modalHandler} />
+          <FilterProduct key={filterKey} closeModal={modalHandler} />
         </ModalComponent>
       )}
     </>

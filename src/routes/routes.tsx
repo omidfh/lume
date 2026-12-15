@@ -16,13 +16,13 @@ export const routes = [
   },
   {
     name: "New Arrivals",
-    url: "/NewArrivals",
+    url: "/new-arrivals",
     component: <NewArrivals />,
   },
 
   {
     name: "Journal",
-    url: "/Journal",
+    url: "/journal",
     component: <Journal />,
   },
 ];
