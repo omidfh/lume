@@ -8,7 +8,8 @@ type JournalResponse = {
 
 export function getJournal(amount?: number): Promise<JournalResponse> {
   return new Promise((resolve, reject) => {
-    const products = amount ? journalData.slice(0, amount - 1) : journalData;
+    const journal =
+      amount !== undefined ? journalData.slice(0, amount) : journalData;
     setTimeout(() => {
       const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
@@ -16,7 +17,7 @@ export function getJournal(amount?: number): Promise<JournalResponse> {
         return;
       }
 
-      resolve({ data: [...products], allItemsLength: journalData.length });
+      resolve({ data: [...journal], allItemsLength: journalData.length });
     }, 2000);
   });
 }

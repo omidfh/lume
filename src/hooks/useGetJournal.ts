@@ -3,8 +3,7 @@ import { getJournal } from "../api/getJournal";
 
 export function useGetJournal(amount?: number) {
   return useQuery({
-    queryKey: ["singleProduct", amount],
+    queryKey: ["journal", amount],
     queryFn: () => getJournal(amount),
-    retry: 3,
   });
 }
