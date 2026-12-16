@@ -1,9 +1,14 @@
+import { Link } from "react-router-dom";
 import type { JournalPost } from "../types/journal";
 
 export default function JournalCard({ data }: { data: JournalPost }) {
   if (!data) return null;
+
   return (
-    <div className="flex flex-col shrink-0 snap-start w-[280px] sm:w-[360px] md:w-[440px] cursor-pointer hover:opacity-80 gap-2">
+    <Link
+      to={`/journal#${data.id}`}
+      className="flex flex-col shrink-0 snap-start w-[280px] sm:w-[360px] md:w-[440px] cursor-pointer hover:opacity-80 gap-2"
+    >
       <div className="relative overflow-hidden">
         <img
           src={data.image}
@@ -22,6 +27,6 @@ export default function JournalCard({ data }: { data: JournalPost }) {
           <p className="text-muted line-clamp-1 w-[70%]">{data.title}</p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

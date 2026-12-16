@@ -45,7 +45,7 @@ export default function Journal() {
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
             <Link
-              to="#"
+              to="/journal"
               className="flex flex-row gap-2 md:gap-3 font-body items-center"
             >
               <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">

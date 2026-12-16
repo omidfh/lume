@@ -39,7 +39,11 @@ export default function Journal() {
       <Divider />
 
       {data.data.map((item) => (
-        <ExpandAria key={item.id} content={item} />
+        <ExpandAria
+          key={location.hash + item.id}
+          content={item}
+          defaultOpen={location.hash === "#" + item.id}
+        />
       ))}
     </div>
   );

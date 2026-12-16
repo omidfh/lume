@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaMinus, FaPlus } from "react-icons/fa";
 import Divider from "../Divider";
 import type { JournalPost } from "../../types/journal";
 
-export default function ExpandAria({ content }: { content: JournalPost }) {
-  const [isOpen, setIsOpen] = useState(false);
+type ExpandAriaProps = {
+  content: JournalPost;
+  defaultOpen?: boolean;
+};
+
+export default function ExpandAria({
+  content,
+  defaultOpen = false,
+}: ExpandAriaProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const iconClasses = {
     opened: `absolute text-xs transition-all duration-300 ease-in-out ${
       isOpen
@@ -17,8 +26,18 @@ export default function ExpandAria({ content }: { content: JournalPost }) {
         : "opacity-100 rotate-0 scale-100"
     }`,
   };
+
+  useEffect(() => {
+    if (!defaultOpen) return;
+    containerRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [defaultOpen]);
+
   return (
-    <div className="flex flex-col py-1 md:py-3 font-body gap-4 md:gap-8 ">
+    <div
+      ref={containerRef}
+      id={content.id}
+      className="flex flex-col py-1 md:py-3 font-body gap-4 md:gap-8 scroll-mt-"
+    >
       <div
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex flex-col md:flex-row cursor-pointer justify-between items-center tracking-[.2rem] gap-4 uppercase w-full"
@@ -35,8 +54,16 @@ export default function ExpandAria({ content }: { content: JournalPost }) {
         >
           <p className="text-xs font-thin">{content.readTime}</p>
           <div className="relative w-3.5 h-3.5 flex items-center justify-center">
-            <FaMinus aria-hidden="true" focusable="false" className={iconClasses.opened} />
-            <FaPlus aria-hidden="true" focusable="false" className={iconClasses.closed} />
+            <FaMinus
+              aria-hidden="true"
+              focusable="false"
+              className={iconClasses.opened}
+            />
+            <FaPlus
+              aria-hidden="true"
+              focusable="false"
+              className={iconClasses.closed}
+            />
           </div>
         </button>
       </div>
