@@ -1,12 +1,27 @@
 import BreadCrumb from "../components/BreadCrumb";
-import { journalData } from "../fakeData/journalData";
 import ExpandAria from "../components/jornalComponents/ExpandAria";
 import Divider from "../components/Divider";
 import { useLocation } from "react-router-dom";
+import { useGetJournal } from "../hooks/useGetJournal";
+import Loading from "../components/Loading";
+import DataError from "../components/DataError";
 
 export default function Journal() {
   const location = useLocation();
 
+  const { data, isPending, isError, error, refetch, isRefetching } =
+    useGetJournal();
+
+  if (isPending) return <Loading message="Loading Journal data" />;
+
+  if (isError)
+    return (
+      <DataError
+        message={error.message || "Failed to load journal Data"}
+        onRetry={refetch}
+        isRetrying={isRefetching}
+      />
+    );
   return (
     <div className="flex flex-col gap-4 text-main tracking-[.2rem] md:px-20">
       <div className="flex justify-center">
@@ -23,8 +38,8 @@ export default function Journal() {
 
       <Divider />
 
-      {journalData.map((item) => (
-        <ExpandAria content={item} />
+      {data.data.map((item) => (
+        <ExpandAria key={item.id} content={item} />
       ))}
     </div>
   );

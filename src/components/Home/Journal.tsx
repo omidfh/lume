@@ -1,9 +1,11 @@
 import { useRef } from "react";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import JournalCard from "../JournalCard";
-import { journalData } from "../../fakeData/journalData";
 import Divider from "../Divider";
 import { Link } from "react-router-dom";
+import { useGetJournal } from "../../hooks/useGetJournal";
+import DataError from "../DataError";
+import Loading from "../Loading";
 
 export default function Journal() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -14,6 +16,20 @@ export default function Journal() {
       sliderRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
+
+  const { data, isPending, isError, error, refetch, isRefetching } =
+    useGetJournal(5);
+
+  if (isPending) return <Loading message="Loading Journal data" />;
+
+  if (isError)
+    return (
+      <DataError
+        message={error.message || "Failed to load journal Data"}
+        onRetry={refetch}
+        isRetrying={isRefetching}
+      />
+    );
 
   return (
     <div>
@@ -33,7 +49,7 @@ export default function Journal() {
               className="flex flex-row gap-2 md:gap-3 font-body items-center"
             >
               <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">
-                [ ISSUE {journalData.length} ]
+                [ ISSUE {data.allItemsLength} ]
               </p>
             </Link>
 
@@ -45,7 +61,11 @@ export default function Journal() {
                 aria-label="Previous article"
                 className="p-2 border border-border hover:bg-surface text-main rounded-full transition-colors cursor-pointer"
               >
-                <SlArrowLeft aria-hidden="true" focusable="false" className="text-xs md:text-sm" />
+                <SlArrowLeft
+                  aria-hidden="true"
+                  focusable="false"
+                  className="text-xs md:text-sm"
+                />
               </button>
               <button
                 type="button"
@@ -53,7 +73,11 @@ export default function Journal() {
                 aria-label="Next article"
                 className="p-2 border border-border hover:bg-surface text-main rounded-full transition-colors cursor-pointer"
               >
-                <SlArrowRight aria-hidden="true" focusable="false" className="text-xs md:text-sm" />
+                <SlArrowRight
+                  aria-hidden="true"
+                  focusable="false"
+                  className="text-xs md:text-sm"
+                />
               </button>
             </div>
           </div>
@@ -63,7 +87,7 @@ export default function Journal() {
           ref={sliderRef}
           className="flex flex-row gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 my-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
-          {journalData.map((item) => (
+          {data.data.map((item) => (
             <JournalCard data={item} key={item.id} />
           ))}
         </div>
