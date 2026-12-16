@@ -1,4 +1,3 @@
-import type { Bag } from "../types/bag";
 import type { Product } from "../types/product";
 
 export const mockData: Product[] = [
@@ -1018,10 +1017,4 @@ export const mockData: Product[] = [
     ],
     alt: "Woman wearing an ivory tailored blazer and matching trousers, standing against a plain backdrop",
   },
-];
-
-export const fakeBagData: Bag[] = [
-  { id: "p04", quantity: 1, size: "M", color: "Charcoal" },
-  { id: "p02", quantity: 1, size: "S", color: "Beige" },
-  { id: "p10", quantity: 1, size: "L", color: "Cream" },
 ];

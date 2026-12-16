@@ -17,6 +17,8 @@ export type Currency = "USD" | "EUR" | "GBP";
 
 export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL" | "";
 
+export type Sort = "newest" | "price-asc" | "price-desc" | "in-stock";
+
 export type Prices = string[];
 
 export interface Product {

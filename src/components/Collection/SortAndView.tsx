@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import type { ProductTileView } from "../../Pages/Collection";
+import { collectionSortOptions } from "../../tools/collectionSortOptions";
 
 interface SortAndViewItems {
   productAmount: number | string;
@@ -44,7 +45,7 @@ export default function SortAndView({
 
       <div className="flex justify-between w-2/3 md:w-1/3">
         <div className="flex gap-2 justify-end items-center">
-          <label id="sort" className="text-xs md:text-[1rem] line-clamp-1">
+          <label htmlFor="sort" className="text-xs md:text-[1rem] line-clamp-1">
             sort by:
           </label>
           <select
@@ -53,9 +54,11 @@ export default function SortAndView({
             className="text-sm md:text-[1rem] w-1/3 md:w-auto"
             onChange={(e) => handleChangeSort(e.target.value)}
           >
-            <option value="newest">Newest Arrivals</option>
-            <option value="price">Price</option>
-            <option value="inStock">In Stock</option>
+            {collectionSortOptions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.name}
+              </option>
+            ))}
           </select>
         </div>
         <div className="hidden md:flex items-center gap-2">
