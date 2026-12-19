@@ -23,6 +23,7 @@ export type Prices = string[];
 
 export interface Product {
   id: string;
+  createdAt: string;
   inStock: boolean;
   slug: string;
   isFavorite: boolean;

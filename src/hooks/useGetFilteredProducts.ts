@@ -5,7 +5,7 @@ import {
   type ProductFilters,
 } from "../api/getData";
 import { useSearchParams } from "react-router-dom";
-import type { Size } from "../types/product";
+import type { Size, Sort } from "../types/product";
 import { parsePrice } from "../tools/parsePrice";
 
 export function isSize(value: string | undefined): value is Size {
@@ -18,13 +18,25 @@ export function isSize(value: string | undefined): value is Size {
     value === "XXL"
   );
 }
+
+export function isSort(value: string | null): value is Sort {
+  return (
+    value === "newest" ||
+    value === "price-asc" ||
+    value === "price-desc" ||
+    value === "in-stock"
+  );
+}
+
 export function useGetFilteredProducts(pageSize: number, enabled = true) {
   const [searchParams] = useSearchParams();
+  const sortParam = searchParams.get("sort");
   const min = searchParams.get("minPrice");
   const max = searchParams.get("maxPrice");
 
   const sizeParam = searchParams.get("size")?.toUpperCase();
   const size = isSize(sizeParam) ? sizeParam : undefined;
+  const sort = isSort(sortParam) ? sortParam : "newest";
 
   const minPrice = parsePrice(min);
 
@@ -36,6 +48,7 @@ export function useGetFilteredProducts(pageSize: number, enabled = true) {
     size,
     minPrice,
     maxPrice,
+    sort,
   };
 
   const hasFilters =
@@ -56,7 +69,7 @@ export function useGetFilteredProducts(pageSize: number, enabled = true) {
     queryFn: ({ pageParam }) =>
       hasFilters
         ? getFilteredProducts({ pageSize, page: pageParam, filters })
-        : getAllProducts({ pageSize, page: pageParam }),
+        : getAllProducts({ pageSize, page: pageParam, sort }),
 
     getNextPageParam: (lastPage, allPages, lastPageParam) => {
       const loadedCount = allPages.reduce(

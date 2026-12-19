@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import type { ProductTileView } from "../../Pages/Collection";
 import { collectionSortOptions } from "../../tools/collectionSortOptions";
+import { isSort } from "../../hooks/useGetFilteredProducts";
 
 interface SortAndViewItems {
   productAmount: number | string;
@@ -15,7 +16,10 @@ export default function SortAndView({
   tileHandler,
   modalHandler,
 }: SortAndViewItems) {
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const sort = searchParams.get("sort");
+
+  const sortValue = isSort(sort) ? sort : "newest";
 
   function handleChangeSort(value: string) {
     setSearchParams((previous) => {
@@ -49,10 +53,12 @@ export default function SortAndView({
             sort by:
           </label>
           <select
+            defaultValue={"newest"}
             name="sort"
             id="sort"
             className="text-sm md:text-[1rem] w-1/3 md:w-auto"
             onChange={(e) => handleChangeSort(e.target.value)}
+            value={sortValue}
           >
             {collectionSortOptions.map((item) => (
               <option key={item.value} value={item.value}>
