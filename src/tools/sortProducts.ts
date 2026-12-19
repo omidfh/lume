@@ -11,6 +11,7 @@ export function sortProducts(sortType: Sort, data: Product[]): Product[] {
     return data.toSorted((a, b) => b.price - a.price);
   }
   if (sortType === "in-stock") {
+    // my own decision
     return data.filter((item) => item.inStock);
   }
   return data;

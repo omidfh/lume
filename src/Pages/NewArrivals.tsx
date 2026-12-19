@@ -30,7 +30,7 @@ export default function NewArrivals() {
   const totalCount = data?.pages[0]?.allItemsLength ?? 0;
 
   function handleShowMoreProduct() {
-    if (!hasNextPage) {
+    if (!hasNextPage || isPlaceholderData || isFetchingNextPage) {
       return;
     } else {
       fetchNextPage();
