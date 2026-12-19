@@ -1,5 +1,6 @@
 import { mockData } from "../fakeData/data";
-import type { Product, Size } from "../types/product";
+import { sortProducts } from "../tools/sortProducts";
+import type { Product, Size, Sort } from "../types/product";
 
 export class NotFoundError extends Error {}
 
@@ -9,18 +10,12 @@ export type ProductFilters = {
   minPrice?: number;
   maxPrice?: number;
   size?: Size;
+  sort?: Sort;
   newProducts?: boolean;
 };
 
 type GetFilteredItems = {
-  filters: {
-    categories?: string[];
-    colors?: string[];
-    minPrice?: number;
-    maxPrice?: number;
-    size?: Size;
-    newProducts?: boolean;
-  };
+  filters: ProductFilters;
   pageSize: number;
   page: number;
 };
@@ -33,10 +28,15 @@ type ProductsResponse = {
 export function getAllProducts(items: {
   pageSize: number;
   page: number;
+  sort?: Sort;
 }): Promise<ProductsResponse> {
   return new Promise((resolve, reject) => {
     const start = (items.page - 1) * items.pageSize;
-    const products = mockData.slice(start, start + items.pageSize);
+    const sortedProducts = items.sort
+      ? sortProducts(items.sort, mockData)
+      : mockData;
+
+    const products = sortedProducts.slice(start, start + items.pageSize);
     setTimeout(() => {
       const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
@@ -44,7 +44,7 @@ export function getAllProducts(items: {
         return;
       }
 
-      resolve({ data: [...products], allItemsLength: mockData.length });
+      resolve({ data: [...products], allItemsLength: sortedProducts.length });
     }, 2000);
   });
 }
@@ -110,9 +110,12 @@ export function getFilteredProducts(
         reject(new Error("Failed to load products"));
         return;
       }
-      const products = foundProducts.slice(start, start + items.pageSize);
+      const sortedProducts = items.filters.sort
+        ? sortProducts(items.filters.sort, foundProducts)
+        : foundProducts;
+      const products = sortedProducts.slice(start, start + items.pageSize);
 
-      resolve({ data: [...products], allItemsLength: foundProducts.length });
+      resolve({ data: [...products], allItemsLength: sortedProducts.length });
     }, 2000);
   });
 }
@@ -120,11 +123,15 @@ export function getFilteredProducts(
 export function getAllNewProducts(items: {
   pageSize: number;
   page: number;
+  sort?: Sort;
 }): Promise<ProductsResponse> {
   return new Promise((resolve, reject) => {
     const newProducts = mockData.filter((item) => item.isNew);
+    const sortedProducts = items.sort
+      ? sortProducts(items.sort, newProducts)
+      : newProducts;
     const start = (items.page - 1) * items.pageSize;
-    const products = newProducts.slice(start, start + items.pageSize);
+    const products = sortedProducts.slice(start, start + items.pageSize);
     setTimeout(() => {
       const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
@@ -134,7 +141,7 @@ export function getAllNewProducts(items: {
 
       resolve({
         data: [...products],
-        allItemsLength: newProducts.length,
+        allItemsLength: sortedProducts.length,
       });
     }, 2000);
   });

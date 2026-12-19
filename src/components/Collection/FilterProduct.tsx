@@ -15,8 +15,8 @@ import {
 } from "../../hooks/useGetColorOrCategories";
 import Loading from "../Loading";
 import DataError from "../DataError";
-import { isSize } from "../../hooks/useGetFilteredProducts";
 import { parsePrice } from "../../tools/parsePrice";
+import { isSize } from "../../tools/isSize";
 
 export default function FilterProduct({
   closeModal,

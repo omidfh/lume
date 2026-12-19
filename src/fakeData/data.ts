@@ -1,9 +1,9 @@
-import type { Bag } from "../types/bag";
 import type { Product } from "../types/product";
 
 export const mockData: Product[] = [
   {
     id: "p01",
+    createdAt: "2026-10-14T00:00:00.000Z",
     inStock: false,
     isFavorite: false,
     slug: "grey-wool-overcoat",
@@ -58,6 +58,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p02",
+    createdAt: "2026-11-03T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "beige-trench-coat",
@@ -112,6 +113,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p03",
+    createdAt: "2026-12-08T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "ivory-ribbed-knit",
@@ -165,6 +167,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p04",
+    createdAt: "2026-11-21T00:00:00.000Z",
     inStock: true,
     isFavorite: true,
     slug: "charcoal-wool-turtleneck",
@@ -218,6 +221,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p05",
+    createdAt: "2026-12-02T00:00:00.000Z",
     inStock: true,
     isFavorite: true,
     slug: "camel-belted-trench",
@@ -272,6 +276,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p06",
+    createdAt: "2026-12-12T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "ivory-tailored-suit",
@@ -326,6 +331,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p07",
+    createdAt: "2026-10-29T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "sand-quilted-puffer",
@@ -380,6 +386,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p08",
+    createdAt: "2026-11-17T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "charcoal-ribbed-crew",
@@ -433,6 +440,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p09",
+    createdAt: "2026-12-15T00:00:00.000Z",
     inStock: true,
     isFavorite: true,
     slug: "sculpted-silk-column-dress",
@@ -487,6 +495,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p10",
+    createdAt: "2026-08-19T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "relaxed-linen-shirt",
@@ -540,6 +549,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p11",
+    createdAt: "2026-09-07T00:00:00.000Z",
     inStock: true,
     isFavorite: true,
     slug: "pleated-wide-leg-trousers",
@@ -593,6 +603,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p12",
+    createdAt: "2026-09-26T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "unstructured-wool-blazer",
@@ -647,6 +658,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p13",
+    createdAt: "2026-12-05T00:00:00.000Z",
     inStock: true,
     isFavorite: true,
     slug: "longline-cashmere-cardigan",
@@ -700,6 +712,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p16",
+    createdAt: "2026-11-28T00:00:00.000Z",
     inStock: false,
     isFavorite: true,
     slug: "double-breasted-wool-coat",
@@ -753,6 +766,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p17",
+    createdAt: "2026-07-22T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "cotton-utility-overshirt",
@@ -806,6 +820,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p18",
+    createdAt: "2026-10-07T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "ivory-ribbed-knit",
@@ -859,6 +874,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p19",
+    createdAt: "2026-08-30T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "charcoal-wool-turtleneck",
@@ -912,6 +928,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p20",
+    createdAt: "2026-11-10T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "camel-belted-trench",
@@ -966,6 +983,7 @@ export const mockData: Product[] = [
   },
   {
     id: "p21",
+    createdAt: "2026-12-16T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
     slug: "ivory-tailored-suit",
@@ -1018,10 +1036,4 @@ export const mockData: Product[] = [
     ],
     alt: "Woman wearing an ivory tailored blazer and matching trousers, standing against a plain backdrop",
   },
-];
-
-export const fakeBagData: Bag[] = [
-  { id: "p04", quantity: 1, size: "M", color: "Charcoal" },
-  { id: "p02", quantity: 1, size: "S", color: "Beige" },
-  { id: "p10", quantity: 1, size: "L", color: "Cream" },
 ];

@@ -39,7 +39,7 @@ export default function NewArrivals() {
           </p>
         </div>
         <Link
-          to="#"
+          to="/new-arrivals"
           className="flex flex-row gap-2 md:gap-3 font-body items-center"
         >
           <p className="text-xs md:text-[1rem] font-body font-extralight tracking-widest md:tracking-[.5rem] ">

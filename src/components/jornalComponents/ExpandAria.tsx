@@ -36,7 +36,7 @@ export default function ExpandAria({
     <div
       ref={containerRef}
       id={content.id}
-      className="flex flex-col py-1 md:py-3 font-body gap-4 md:gap-8 scroll-mt-"
+      className="flex flex-col py-1 md:py-3 font-body gap-4 md:gap-8 scroll-mt-24"
     >
       <div
         onClick={() => setIsOpen((prev) => !prev)}
