@@ -123,11 +123,15 @@ export function getFilteredProducts(
 export function getAllNewProducts(items: {
   pageSize: number;
   page: number;
+  sort?: Sort;
 }): Promise<ProductsResponse> {
   return new Promise((resolve, reject) => {
     const newProducts = mockData.filter((item) => item.isNew);
+    const sortedProducts = items.sort
+      ? sortProducts(items.sort, newProducts)
+      : newProducts;
     const start = (items.page - 1) * items.pageSize;
-    const products = newProducts.slice(start, start + items.pageSize);
+    const products = sortedProducts.slice(start, start + items.pageSize);
     setTimeout(() => {
       const shouldFail = import.meta.env.DEV && Math.random() < 0.1;
       if (shouldFail) {
@@ -137,7 +141,7 @@ export function getAllNewProducts(items: {
 
       resolve({
         data: [...products],
-        allItemsLength: newProducts.length,
+        allItemsLength: sortedProducts.length,
       });
     }, 2000);
   });

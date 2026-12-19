@@ -5,28 +5,9 @@ import {
   type ProductFilters,
 } from "../api/getData";
 import { useSearchParams } from "react-router-dom";
-import type { Size, Sort } from "../types/product";
 import { parsePrice } from "../tools/parsePrice";
-
-export function isSize(value: string | undefined): value is Size {
-  return (
-    value === "XS" ||
-    value === "S" ||
-    value === "M" ||
-    value === "L" ||
-    value === "XL" ||
-    value === "XXL"
-  );
-}
-
-export function isSort(value: string | null): value is Sort {
-  return (
-    value === "newest" ||
-    value === "price-asc" ||
-    value === "price-desc" ||
-    value === "in-stock"
-  );
-}
+import { parseSort } from "../tools/parseSort";
+import { isSize } from "../tools/isSize";
 
 export function useGetFilteredProducts(pageSize: number, enabled = true) {
   const [searchParams] = useSearchParams();
@@ -36,7 +17,7 @@ export function useGetFilteredProducts(pageSize: number, enabled = true) {
 
   const sizeParam = searchParams.get("size")?.toUpperCase();
   const size = isSize(sizeParam) ? sizeParam : undefined;
-  const sort = isSort(sortParam) ? sortParam : "newest";
+  const sort = parseSort(sortParam);
 
   const minPrice = parsePrice(min);
 

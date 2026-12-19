@@ -22,6 +22,7 @@ export default function NewArrivals() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    isPlaceholderData,
   } = useGetNewArrivals(8);
 
   const visibleProducts = data?.pages.flatMap((page) => page.data) ?? [];
@@ -88,6 +89,14 @@ export default function NewArrivals() {
           tileView={productViewTile}
           tileHandler={tileViewHandle}
         />
+        {isPlaceholderData && (
+          <p
+            role="status"
+            className="font-body text-center text-xs md:text-md uppercase tracking-[.2em] text-muted"
+          >
+            Updating products…
+          </p>
+        )}
 
         <div className="w-full flex flex-row gap-4 justify-between">
           <div
