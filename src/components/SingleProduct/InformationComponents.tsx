@@ -9,6 +9,7 @@ import type { Size } from "../../types/product";
 import { useBag } from "../../store/cartStore";
 import toast from "react-hot-toast";
 import { useSaved } from "../../store/savedStore";
+import SizeGuide from "./SizeGuide";
 
 export default function InformationComponents({
   productDetails,
@@ -16,6 +17,7 @@ export default function InformationComponents({
 }: ImagesComponentsItems) {
   const [selectedColor, setSelectedColor] = useState(productDetails.colors[0]);
   const [selectedSize, setSelectedSize] = useState(productDetails.sizes[0]);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const addToBag = useBag((state) => state.addItem);
 
   const isSaved = useSaved((state) =>
@@ -90,9 +92,12 @@ export default function InformationComponents({
       <div className="flex flex-col w-full gap-3">
         <div className="flex justify-between">
           <p className="uppercase text-md">Select Size</p>
-          <button className="underline uppercase text-sm text-muted cursor-pointer">
+          <button type="button" onClick={() => setSizeGuideOpen(true)} aria-haspopup="dialog" className="underline uppercase text-sm text-muted cursor-pointer">
             Size Guide
           </button>
+          {sizeGuideOpen && (
+            <SizeGuide product={productDetails} onClose={() => setSizeGuideOpen(false)} />
+          )}
         </div>
         <div className="flex w-full justify-evenly gap-2">
           {productDetails.sizes.map((item, i) => (
