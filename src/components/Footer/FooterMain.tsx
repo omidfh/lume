@@ -20,26 +20,17 @@ export default function FooterMain() {
       </div>
 
       {/* //*Collection */}
-      <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
-        <Link to="/collection" className="font-bold">
-          COLLECTION
-        </Link>
-        <Link to="/collection?categories=outerwear">Outerwear</Link>
-        <Link to="/collection?categories=tailoring">Tailored Suiting</Link>
-        <Link to="/collection?categories=dresses">Silk & Dresses</Link>
-        <Link to="/collection?categories=knitwear">Knitwear</Link>
-        <Link to="/collection?categories=trousers">Trousers</Link>
-      </div>
-
-      <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
-        <Link to="#" className="font-bold">
-          ASSISTANCE
-        </Link>
-        <Link to="#">Client Services</Link>
-        <Link to="#">Complimentary Shipping</Link>
-        <Link to="#">Returns & Exchanges</Link>
-        <Link to="#">Legal & Privacy</Link>
-        <Link to="#">Instagram</Link>
+      <div className="flex justify-center w-full">
+        <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
+          <Link to="/collection" className="font-bold">
+            COLLECTION
+          </Link>
+          <Link to="/collection?categories=outerwear">Outerwear</Link>
+          <Link to="/collection?categories=tailoring">Tailored Suiting</Link>
+          <Link to="/collection?categories=dresses">Silk & Dresses</Link>
+          <Link to="/collection?categories=knitwear">Knitwear</Link>
+          <Link to="/collection?categories=trousers">Trousers</Link>
+        </div>
       </div>
     </div>
   );

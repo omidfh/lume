@@ -1,10 +1,19 @@
 import { Link } from "react-router-dom";
 import Divider from "../Divider";
 import { IoIosArrowRoundForward } from "react-icons/io";
+import toast from "react-hot-toast";
 
 export type TotalPrice = number | string;
 
 export default function TotalInfo({ totalPrice }: { totalPrice: TotalPrice }) {
+  function handleCheckout() {
+    toast.success(
+      "This is a demo shop website. we don't have any checkout page",
+      {
+        duration: 3000,
+      },
+    );
+  }
   return (
     <div className="flex flex-col gap-6 items-center md:items-start p-8 bg-bg2 text-main w-full md:w-1/3 h-fit font-extralight">
       <p className="text-lg font-medium">ORDER SUMMARY</p>
@@ -21,7 +30,10 @@ export default function TotalInfo({ totalPrice }: { totalPrice: TotalPrice }) {
         <p className="font-bold text-lg">Total</p>
         <p className="text-lg font-bold">${totalPrice}</p>
       </div>
-      <button className="bg-surface2 w-full text-main2 text-xs md:text-sm md:w-full font-medium py-6 uppercase cursor-pointer hover:bg-surface hover:text-main transition-all duration-200 ease-in-out">
+      <button
+        onClick={handleCheckout}
+        className="bg-surface2 w-full text-main2 text-xs md:text-sm md:w-full font-medium py-6 uppercase cursor-pointer hover:bg-surface hover:text-main transition-all duration-200 ease-in-out"
+      >
         PROCEED TO CHECKOUT
       </button>
       <p className="text-xs text-muted font-extralight text-center">
@@ -35,7 +47,11 @@ export default function TotalInfo({ totalPrice }: { totalPrice: TotalPrice }) {
         <p className="p-0 m-0 line-clamp-1 font-body  font-extralight">
           Continue shopping
         </p>
-        <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="hidden md:block text-2xl" />
+        <IoIosArrowRoundForward
+          aria-hidden="true"
+          focusable="false"
+          className="hidden md:block text-2xl"
+        />
       </Link>
     </div>
   );
