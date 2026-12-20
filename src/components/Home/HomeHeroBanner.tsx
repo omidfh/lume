@@ -1,5 +1,6 @@
 import { IoIosArrowRoundForward } from "react-icons/io";
 import heroImage from "../../assets/heroImage1.jpeg";
+import { Link } from "react-router-dom";
 
 export default function HomeHeroBanner() {
   return (
@@ -27,13 +28,23 @@ export default function HomeHeroBanner() {
             </span>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 md:gap-14 md:backdrop-brightness-70 p-2 md:p-4 justify-center md:justify-start items-center">
-            <button className="cursor-pointer border border-3 px-6 py-3 md:px-8 md:py-5 tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light">
+            <Link
+              to={"/collection"}
+              className="cursor-pointer border border-3 px-6 py-3 md:px-8 md:py-5 tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light"
+            >
               EXPLORE LOOKBOOK
-            </button>
-            <button className="cursor-pointer flex flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light hidden md:flex">
+            </Link>
+            <Link
+              to={"/new-arrivals"}
+              className="cursor-pointer flex flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light hidden md:flex"
+            >
               <p>RUNWAY ARCHIVE</p>
-              <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="font-normal text-4xl" />
-            </button>
+              <IoIosArrowRoundForward
+                aria-hidden="true"
+                focusable="false"
+                className="font-normal text-4xl"
+              />
+            </Link>
           </div>
         </div>
       </div>

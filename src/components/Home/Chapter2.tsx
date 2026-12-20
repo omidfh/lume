@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroImage3 from "../../assets/heroImage3.jpg";
 import mobileHero2 from "../../assets/mobileHero2.jpg";
 import { IoIosArrowRoundForward } from "react-icons/io";
@@ -33,13 +34,23 @@ export default function Chapter2() {
             </span>
           </div>
           <div className="flex flex-row gap-4 md:gap-14 md:backdrop-brightness-70 p-2 md:p-4 justify-center md:justify-start items-center">
-            <button className="hover:bg-transparent hover:text-main cursor-pointer text-main2 border-none md:border border-3 px-6 py-3 md:px-8 md:py-5 tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light bg-surface2 ">
+            <Link
+              to={"/journal"}
+              className="hover:bg-transparent hover:text-main cursor-pointer text-main2 border-none md:border border-3 px-6 py-3 md:px-8 md:py-5 tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light bg-surface2 "
+            >
               READ THE ESSAY
-            </button>
-            <button className="cursor-pointer flex underline flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light  md:flex">
+            </Link>
+            <Link
+              to={"/collection"}
+              className="cursor-pointer flex underline flex-row gap-3 items-center tracking-[0.2rem] md:tracking-[0.5rem] text-xs sm:text-sm md:text-[1.5rem] font-light  md:flex"
+            >
               <p>VIEW GALLERY</p>
-              <IoIosArrowRoundForward aria-hidden="true" focusable="false" className="font-normal text-4xl hover:translate-x-0.5" />
-            </button>
+              <IoIosArrowRoundForward
+                aria-hidden="true"
+                focusable="false"
+                className="font-normal text-4xl hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </div>
       </div>

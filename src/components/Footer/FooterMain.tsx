@@ -24,11 +24,11 @@ export default function FooterMain() {
         <Link to="/collection" className="font-bold">
           COLLECTION
         </Link>
-        <Link to="/collection">Outerwear</Link>
-        <Link to="/collection">Tailored Suiting</Link>
-        <Link to="/collection">Silk & Dresses</Link>
-        <Link to="/collection">Knitwear</Link>
-        <Link to="/collection">Leather Goods</Link>
+        <Link to="/collection?categories=outerwear">Outerwear</Link>
+        <Link to="/collection?categories=tailoring">Tailored Suiting</Link>
+        <Link to="/collection?categories=dresses">Silk & Dresses</Link>
+        <Link to="/collection?categories=knitwear">Knitwear</Link>
+        <Link to="/collection?categories=trousers">Trousers</Link>
       </div>
 
       <div className="flex flex-col font-thin text-md tracking-[.3rem] gap-3">
