@@ -47,7 +47,7 @@ export default function InvitationForm({ onClose }: FormItems) {
 
     if (nameError || emailError || countryError) return;
 
-    toast.success("Demo: Everything is correct. But nothing to show", {
+    toast.success("Thank you. This is a Demo , so nothing was sent", {
       duration: 3000,
     });
 
@@ -123,7 +123,7 @@ export default function InvitationForm({ onClose }: FormItems) {
           </select>
           {formItems.country.error && (
             <p id="country-error" role="alert" className="text-red-400">
-              Select a country from list above
+              Select a country
             </p>
           )}
         </div>

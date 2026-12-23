@@ -9,6 +9,9 @@ describe("valid emails", () => {
   it("ok with . in it ", () => {
     expect(isEmail("name.last@mail.co")).toBe(true);
   });
+  it("empty string", () => {
+    expect(isEmail("  a@b.com  ")).toBe(true);
+  });
 });
 describe("invalid emails", () => {
   it("no @  and no . ", () => {
