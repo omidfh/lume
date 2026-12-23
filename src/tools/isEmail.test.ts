@@ -1,0 +1,29 @@
+import { describe, it, expect } from "vitest";
+import { isEmail } from "./isEmail";
+
+describe("isEmail", () => {
+  it("short but ok", () => {
+    expect(isEmail("a@b.com")).toBe(true);
+  });
+
+  it("ok with . in it ", () => {
+    expect(isEmail("name.last@mail.co")).toBe(true);
+  });
+});
+describe("isEmail", () => {
+  it("no @  and no . ", () => {
+    expect(isEmail("abc")).toBe(false);
+  });
+  it("no @  and no . ", () => {
+    expect(isEmail("abc")).toBe(false);
+  });
+  it("no . ", () => {
+    expect(isEmail("a@b")).toBe(false);
+  });
+  it("space between", () => {
+    expect(isEmail("a@a b@c.com")).toBe(false);
+  });
+  it("empty string", () => {
+    expect(isEmail("")).toBe(false);
+  });
+});
