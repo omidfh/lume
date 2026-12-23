@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { isEmail } from "./isEmail";
 
-describe("isEmail", () => {
+describe("valid emails", () => {
   it("short but ok", () => {
     expect(isEmail("a@b.com")).toBe(true);
   });
@@ -10,13 +10,11 @@ describe("isEmail", () => {
     expect(isEmail("name.last@mail.co")).toBe(true);
   });
 });
-describe("isEmail", () => {
+describe("invalid emails", () => {
   it("no @  and no . ", () => {
     expect(isEmail("abc")).toBe(false);
   });
-  it("no @  and no . ", () => {
-    expect(isEmail("abc")).toBe(false);
-  });
+
   it("no . ", () => {
     expect(isEmail("a@b")).toBe(false);
   });
