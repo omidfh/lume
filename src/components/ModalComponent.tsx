@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 
 interface ModalComponentItems {
@@ -11,6 +12,16 @@ export default function ModalComponent({
   close,
   isFilter,
 }: ModalComponentItems) {
+  useEffect(() => {
+    function handleEscapePressed(e: KeyboardEvent) {
+      if (e.key === "Escape") close(false);
+    }
+    document.addEventListener("keydown", handleEscapePressed);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscapePressed);
+    };
+  }, [close]);
   return (
     <div
       onClick={(event) => {
