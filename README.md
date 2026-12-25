@@ -7,12 +7,12 @@ It uses mock data only: there is no backend, no login and no checkout
 **Live demo:** _add the link after deploy_
 
 ![Home, dark](docs/homeScreenDark.png)
-![Collection, mobile, light](docs/collectionScreenLight.png)
-![Collection, light](docs/collectionMobileLight.png)
+![Collection, mobile, light](docs/collectionMobileLight.png)
+![Collection, light](docs/collectionScreenLight.png)
 
 ## Design
 
-the UI was designed with Google Stitch (prompts and art
+The UI was designed with Google Stitch (prompts and art
 direction by me, product images generated with AI tools). The React
 implementation is mine.
 
@@ -98,5 +98,5 @@ src/
 
 ## What I learned
 
-- Became more familiar with zustand specially with "presist & partialize".
-- Handled filtering in Url better than previous projects.
+- Became more familiar with zustand specially `persist` and `partialize`.
+- Handled filtering in URL better than previous projects.
