@@ -44,6 +44,7 @@ export default function ProductCard({
       >
         <div className="relative w-full overflow-hidden">
           <img
+            loading="lazy"
             src={data.image}
             alt={data.alt}
             className={`${data.inStock === false ? "grayscale" : ""} w-full h-auto aspect-[3/4] object-cover transition-transform duration-300 ease-in-out hover:scale-105`}
