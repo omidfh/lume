@@ -11,6 +11,7 @@ export default function JournalCard({ data }: { data: JournalPost }) {
     >
       <div className="relative overflow-hidden">
         <img
+          loading="lazy"
           src={data.image}
           alt={data.alt}
           className="object-cover h-[180px] sm:h-[220px] md:h-[260px] w-full transition-transform duration-500 ease-in-out hover:scale-105"
