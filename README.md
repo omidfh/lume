@@ -98,5 +98,5 @@ src/
 
 ## What I learned
 
-- Became more familiar with zustand specially `persist` and `partialize`.
+- Became more familiar with Zustand specially `persist` and `partialize`.
 - Handled filtering in URL better than previous projects.
