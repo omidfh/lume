@@ -819,221 +819,211 @@ export const mockData: Product[] = [
     alt: "Woman in an olive cotton overshirt and cream trousers leaning against a stone wall in golden light",
   },
   {
-    id: "p18",
+    id: "p22",
     createdAt: "2026-10-07T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
-    slug: "ivory-ribbed-knit",
-    name: "Oversized Ribbed Knit",
+    slug: "chocolate-cashmere-mock-neck",
+    name: "Cashmere Mock-Neck Sweater",
     category: "knitwear",
     gender: "women",
-    price: 380,
+    price: 580,
     currency: "USD",
-    colors: ["Ivory"],
-    colorway: "IVORY CLOUD",
-    colorCode: "#F1EADB",
+    colors: ["Chocolate"],
+    colorway: "CHOCOLATE TRUFFLE",
+    colorCode: "#56372C",
     sizes: ["XS", "S", "M", "L"],
     sizeRange: "0 — 3",
     isNew: true,
-    tag: null,
-    description:
-      "An oversized ribbed sweater in soft ivory wool, with dropped shoulders and a relaxed crew neckline for everyday layering.",
+    tag: "PURE CASHMERE",
+    description: "A fine-gauge chocolate cashmere sweater with a softly raised mock neck, long sleeves and neat ribbed trims. A clean, gently fitted layer for tailored trousers and winter coats.",
     details: [
-      "Oversized silhouette with dropped shoulders",
-      "Textured rib-knit construction",
-      "Crew neckline with ribbed cuffs and hem",
+      "Fine-gauge cashmere with a soft brushed hand",
+      "Mock neckline with ribbed cuffs and hem",
+      "Gently fitted silhouette with long sleeves"
     ],
     materialCare: {
-      description: "Outer: wool knit; Ribbed trims: wool knit.",
+      description: "Outer: cashmere knit.",
       origin: "Not specified",
-      finish: "Soft ribbed knit",
-      care: "Hand wash cold with wool-safe detergent",
-      iron: "Check garment label",
+      finish: "Fine-gauge knit with a soft natural halo",
+      care: "Hand wash cold with cashmere-safe detergent",
+      iron: "Check garment label"
     },
-
-    image: "/assets/products/sample3.jpg",
+    image: "/assets/products/chocolate-cashmere-mock-neck.jpg",
     allImages: [
       {
-        src: "/assets/products/sample3.jpg",
-        alt: "Woman sitting cross-legged wearing an oversized ivory ribbed knit sweater",
+        src: "/assets/products/chocolate-cashmere-mock-neck.jpg",
+        alt: "Woman wearing a chocolate cashmere mock-neck sweater with ecru trousers against a warm taupe studio wall"
       },
       {
-        src: "/assets/products/sample3-1.jpg",
-        alt: "Close-up of the ribbed neckline of an ivory oversized knit",
+        src: "/assets/products/chocolate-cashmere-mock-neck-1.jpg",
+        alt: "Front detail of the cashmere mock-neck sweater showing its neckline, fastenings and fabric"
       },
       {
-        src: "/assets/products/sample3-2.jpg",
-        alt: "Side view of a woman seated wearing an oversized ivory ribbed knit",
+        src: "/assets/products/chocolate-cashmere-mock-neck-2.jpg",
+        alt: "Side view of the cashmere mock-neck sweater showing its silhouette and hem"
       },
       {
-        src: "/assets/products/sample3-3.jpg",
-        alt: "Close-up of ivory ribbed wool knit texture",
-      },
+        src: "/assets/products/chocolate-cashmere-mock-neck-3.jpg",
+        alt: "Close-up of the fabric texture and finishing of the cashmere mock-neck sweater"
+      }
     ],
-    alt: "Woman sitting cross-legged wearing an oversized ivory ribbed knit sweater",
+    alt: "Woman wearing a chocolate cashmere mock-neck sweater with ecru trousers against a warm taupe studio wall"
   },
   {
-    id: "p19",
+    id: "p23",
     createdAt: "2026-08-30T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
-    slug: "charcoal-wool-turtleneck",
-    name: "Wool Turtleneck",
+    slug: "cream-cable-knit-cardigan",
+    name: "Cable-Knit Wool Cardigan",
     category: "knitwear",
     gender: "men",
-    price: 450,
+    price: 560,
     currency: "USD",
-    colors: ["Charcoal"],
-    colorway: "CHARCOAL DEEP",
-    colorCode: "#4A4A4C",
+    colors: ["Cream"],
+    colorway: "CREAM ARAN",
+    colorCode: "#E7DCC6",
     sizes: ["S", "M", "L", "XL"],
     sizeRange: "1 — 4",
     isNew: true,
-    tag: "HANDMADE",
-    description:
-      "A fine-gauge wool turtleneck in deep charcoal, fitted through the body with a ribbed collar, cuffs, and hem.",
+    tag: "PURE WOOL",
+    description: "A substantial cream wool cardigan with braided cable-knit panels, a deep V neckline and five dark horn-effect buttons. Ribbed edges and a relaxed cut make it an easy layer over a cotton tee.",
     details: [
-      "Fine-gauge knit with a close-fitting silhouette",
-      "Fold-over turtleneck collar",
-      "Ribbed cuffs and hem for a clean finish",
+      "Braided cable-knit panels in cream wool",
+      "V neckline and five-button front",
+      "Ribbed cuffs, hem and placket with a relaxed fit"
     ],
     materialCare: {
-      description: "Outer: fine-gauge wool knit.",
+      description: "Outer: wool knit; Buttons: horn-effect buttons.",
       origin: "Not specified",
-      finish: "Fine-gauge ribbed knit",
+      finish: "Textured cable knit with ribbed trims",
       care: "Hand wash cold with wool-safe detergent",
-      iron: "Check garment label",
+      iron: "Check garment label"
     },
-
-    image: "/assets/products/sample5.jpg",
+    image: "/assets/products/cream-cable-knit-cardigan.jpg",
     allImages: [
       {
-        src: "/assets/products/sample5.jpg",
-        alt: "Man wearing a charcoal wool turtleneck sweater and jeans, sitting on a concrete ledge",
+        src: "/assets/products/cream-cable-knit-cardigan.jpg",
+        alt: "Man wearing a cream cable-knit wool cardigan over a white T-shirt and dark trousers in a warm grey studio"
       },
       {
-        src: "/assets/products/sample5-1.jpg",
-        alt: "Close-up of the roll neck of a charcoal wool turtleneck",
+        src: "/assets/products/cream-cable-knit-cardigan-1.jpg",
+        alt: "Front detail of the cable-knit wool cardigan showing its neckline, fastenings and fabric"
       },
       {
-        src: "/assets/products/sample5-2.jpg",
-        alt: "Close-up of fine-gauge charcoal wool knit",
+        src: "/assets/products/cream-cable-knit-cardigan-2.jpg",
+        alt: "Side view of the cable-knit wool cardigan showing its silhouette and hem"
       },
       {
-        src: "/assets/products/sample5-3.jpg",
-        alt: "Back view of a man wearing a charcoal wool turtleneck in an industrial space",
-      },
+        src: "/assets/products/cream-cable-knit-cardigan-3.jpg",
+        alt: "Close-up of the fabric texture and finishing of the cable-knit wool cardigan"
+      }
     ],
-    alt: "Man wearing a charcoal wool turtleneck sweater and jeans, sitting on a concrete ledge",
+    alt: "Man wearing a cream cable-knit wool cardigan over a white T-shirt and dark trousers in a warm grey studio"
   },
   {
-    id: "p20",
+    id: "p24",
     createdAt: "2026-11-10T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
-    slug: "camel-belted-trench",
-    name: "Belted Trench Coat",
+    slug: "navy-belted-wool-coat",
+    name: "Belted Wool Coat",
     category: "outerwear",
     gender: "women",
-    price: 1250,
+    price: 1550,
     currency: "USD",
-    colors: ["Camel"],
-    colorway: "CAMEL DUNE",
-    colorCode: "#C19A6B",
+    colors: ["Navy"],
+    colorway: "MIDNIGHT NAVY",
+    colorCode: "#182337",
     sizes: ["XS", "S", "M", "L"],
     sizeRange: "0 — 3",
     isNew: true,
-    tag: null,
-    description:
-      "A camel wool-blend trench with a self-tie belt and clean double-breasted closure, finished with a fluid, floor-grazing length.",
+    tag: "PURE WOOL",
+    description: "A long navy wool coat with notch lapels, a single-breasted button front and a matching self-tie belt. Welt pockets and a softly structured shoulder create a precise, understated winter silhouette.",
     details: [
-      "Longline trench silhouette with self-tie belt",
-      "Double-breasted button front",
-      "Soft drape with a floor-grazing finish",
+      "Long single-breasted silhouette in navy wool",
+      "Notch lapels, tonal buttons and welt pockets",
+      "Matching removable self-fabric waist belt"
     ],
     materialCare: {
-      description:
-        "Outer: wool-blend woven fabric; Lining: smooth woven lining.",
+      description: "Outer: wool woven fabric; Lining: smooth woven lining.",
       origin: "Not specified",
-      finish: "Soft wool-blend finish",
+      finish: "Softly brushed wool with structured tailoring",
       care: "Professional dry clean only",
-      iron: "Check garment label",
+      iron: "Check garment label"
     },
-
-    image: "/assets/products/sample6.jpg",
+    image: "/assets/products/navy-belted-wool-coat.jpg",
     allImages: [
       {
-        src: "/assets/products/sample6.jpg",
-        alt: "Woman walking down a cobblestone street wearing a camel trench coat over a white shirt and dark trousers",
+        src: "/assets/products/navy-belted-wool-coat.jpg",
+        alt: "Woman wearing a long navy belted wool coat over grey trousers against pale concrete architecture"
       },
       {
-        src: "/assets/products/sample6-1.jpg",
-        alt: "Close-up of the self-tie belt and buttons of a camel trench coat",
+        src: "/assets/products/navy-belted-wool-coat-1.jpg",
+        alt: "Front detail of the belted wool coat showing its neckline, fastenings and fabric"
       },
       {
-        src: "/assets/products/sample6-2.jpg",
-        alt: "Side view of a woman walking in a camel belted trench coat",
+        src: "/assets/products/navy-belted-wool-coat-2.jpg",
+        alt: "Side view of the belted wool coat showing its silhouette and hem"
       },
       {
-        src: "/assets/products/sample6-3.jpg",
-        alt: "Close-up of camel wool-blend fabric texture",
-      },
+        src: "/assets/products/navy-belted-wool-coat-3.jpg",
+        alt: "Close-up of the fabric texture and finishing of the belted wool coat"
+      }
     ],
-    alt: "Woman walking down a cobblestone street wearing a camel trench coat over a white shirt and dark trousers",
+    alt: "Woman wearing a long navy belted wool coat over grey trousers against pale concrete architecture"
   },
   {
-    id: "p21",
+    id: "p25",
     createdAt: "2026-12-16T00:00:00.000Z",
     inStock: true,
     isFavorite: false,
-    slug: "ivory-tailored-suit",
-    name: "Tailored Suit Set",
+    slug: "taupe-waistcoat-suit",
+    name: "Tailored Waistcoat Suit",
     category: "tailoring",
     gender: "women",
-    price: 2200,
+    price: 1950,
     currency: "USD",
-    colors: ["Ivory"],
-    colorway: "IVORY PURE",
-    colorCode: "#EFE8D8",
+    colors: ["Taupe"],
+    colorway: "TAUPE STONE",
+    colorCode: "#968675",
     sizes: ["XS", "S", "M", "L"],
     sizeRange: "0 — 3",
     isNew: true,
-    tag: "LIMITED",
-    description:
-      "A matching ivory blazer and straight-leg trouser set, cut from a structured crepe with clean, minimal lines.",
+    tag: "WOOL BLEND",
+    description: "A warm taupe two-piece suit pairing a sleeveless V-neck waistcoat with matching full-length straight-leg trousers. Four dark buttons and precise waist shaping bring a modern line to soft wool-blend tailoring.",
     details: [
-      "Two-piece set: tailored blazer and straight-leg trousers",
-      "Structured blazer with clean lapels",
-      "Coordinated crepe fabric for a polished finish",
+      "Matching sleeveless waistcoat and straight-leg trousers",
+      "V neckline, four-button front and welt pockets",
+      "Shaped waist and full-length pressed trouser legs"
     ],
     materialCare: {
-      description:
-        "Outer: structured crepe fabric; Lining: lightweight woven lining.",
+      description: "Outer: wool-blend woven suiting; Waistcoat lining: smooth woven fabric.",
       origin: "Not specified",
-      finish: "Structured matte crepe",
-      care: "Professional dry clean recommended",
-      iron: "Low heat / gentle steam",
+      finish: "Smooth tailored suiting with a subtle woven texture",
+      care: "Professional dry clean only",
+      iron: "Check garment label"
     },
-
-    image: "/assets/products/sample7.jpg",
+    image: "/assets/products/taupe-waistcoat-suit.jpg",
     allImages: [
       {
-        src: "/assets/products/sample7.jpg",
-        alt: "Woman wearing an ivory tailored blazer and matching trousers, standing against a plain backdrop",
+        src: "/assets/products/taupe-waistcoat-suit.jpg",
+        alt: "Woman wearing a taupe four-button waistcoat and matching straight-leg trousers in a beige studio"
       },
       {
-        src: "/assets/products/sample7-1.jpg",
-        alt: "Close-up of the lapel and button of an ivory tailored blazer",
+        src: "/assets/products/taupe-waistcoat-suit-1.jpg",
+        alt: "Front detail of the tailored waistcoat suit showing its neckline, fastenings and fabric"
       },
       {
-        src: "/assets/products/sample7-2.jpg",
-        alt: "Side view of a woman in an ivory tailored suit",
+        src: "/assets/products/taupe-waistcoat-suit-2.jpg",
+        alt: "Side view of the tailored waistcoat suit showing its silhouette and hem"
       },
       {
-        src: "/assets/products/sample7-3.jpg",
-        alt: "Close-up of ivory structured crepe fabric",
-      },
+        src: "/assets/products/taupe-waistcoat-suit-3.jpg",
+        alt: "Close-up of the fabric texture and finishing of the tailored waistcoat suit"
+      }
     ],
-    alt: "Woman wearing an ivory tailored blazer and matching trousers, standing against a plain backdrop",
+    alt: "Woman wearing a taupe four-button waistcoat and matching straight-leg trousers in a beige studio"
   },
 ];
