@@ -1,76 +1,102 @@
-# React + TypeScript + Vite
+# Lume
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A luxury minimal fashion shop, built as a frontend portfolio project.
+It uses mock data only: there is no backend, no login and no checkout
+(on purpose).
 
-Currently, two official plugins are available:
+**Live demo:** _add the link after deploy_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Home, dark](docs/homeScreenDark.png)
+![Collection, mobile, light](docs/collectionScreenLight.png)
+![Collection, light](docs/collectionMobileLight.png)
 
-## React Compiler
+## Design
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+the UI was designed with Google Stitch (prompts and art
+direction by me, product images generated with AI tools). The React
+implementation is mine.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Collection** with category, color, size and price filters and four
+  sort options. Applied filters and sorting live in the URL, so a view can
+  be shared and the browser back button works.
+- **"Show more" loading** with infinite queries on Collection and
+  New Arrivals.
+- **Product page** with an image gallery, a size guide and similar products.
+- **Bag and Saved items** stored in `localStorage`. The bag merges the same
+  product with the same color and size. Out-of-stock and missing products
+  are removed from the bag automatically; missing products are removed
+  from Saved too.
+- **Journal** with expandable articles and deep links (`/journal#j03`).
+- **Forms** (newsletter, invitation request) with validation and accessible
+  error messages.
+- **Loading and error states** with a retry button on the data views.
+- **404 page** for unknown URLs.
+- Appearance follows the system light or dark setting.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+React 19, TypeScript (strict), Vite, Tailwind CSS 4, React Router,
+TanStack Query, Zustand, Vitest, react-hot-toast.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Architecture decisions
 
+**Server state and client state are separate.**
+Products and articles come from a fake API layer (`src/api`) that adds a
+delay and, in development only, random failures. TanStack Query hooks
+(`src/hooks`) handle caching, loading, errors and retry. The bag and saved
+items are client state in Zustand stores (`src/store`). With a real backend,
+only `src/api` would need to change.
+
+**Stores keep ids, not product copies.**
+The bag stores the product id, size, color and quantity. Product data is
+fetched by id, so price and stock are never stale. Totals and counts are
+derived, not stored, so they cannot get out of sync.
+
+**The URL holds the applied filters and sorting.**
+Filter drafts are local state; applying them writes to the URL with
+`useSearchParams`. Values read from the URL are validated (for example
+`isSize`, `parseSort`) instead of being cast with `as`.
+
+**Query keys contain every input of the query function.**
+Filters, sorting and page size are part of the key, so the cache never
+returns data that was built for different inputs.
+
+**Sorting and filtering happen before pagination.**
+Each page is a slice of the full, correctly ordered list.
+
+## Limits (on purpose)
+
+- Mock data; nothing is saved on a server.
+- No login or checkout. Related buttons show a demo message.
+- No manual theme toggle yet; the theme follows the system setting.
+- No multi-language support.
+
+## Getting started
+
+```bash
+npm install
+npm run dev     # development server
+npm test        # unit tests (validation helpers)
+npm run lint    # ESLint
+npm run build   # type check and production build
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
-# lume
+src/
+  api/          fake API functions
+  hooks/        TanStack Query hooks
+  store/        Zustand stores (bag, saved)
+  Pages/        route components
+  components/   UI components
+  tools/        small pure helpers (some with tests)
+  fakeData/     mock products and articles
+```
+
+## What I learned
+
+- Became more familiar with zustand specially with "presist & partialize".
+- Handled filtering in Url better than previous projects.
