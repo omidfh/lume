@@ -4,7 +4,7 @@ A luxury minimal fashion shop, built as a frontend portfolio project.
 It uses mock data only: there is no backend, no login and no checkout
 (on purpose).
 
-**Live demo:** _add the link after deploy_
+**Live demo:** https://lumeomid.netlify.app/
 
 ![Home, dark](docs/homeScreenDark.png)
 ![Collection, mobile, light](docs/collectionMobileLight.png)
