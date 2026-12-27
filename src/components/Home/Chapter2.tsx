@@ -8,11 +8,13 @@ export default function Chapter2() {
     <div className=" relative -mx-10 w-[calc(100%+5rem)] md:-mx-12 md:w-[calc(100%+6rem)] overflow-hidden">
       <img
         src={heroImage3}
+        loading="lazy"
         alt="fashion"
         className="w-full  md:h-[1200px] object-cover  object-top  hidden md:block"
       />
       <img
         src={mobileHero2}
+        loading="lazy"
         alt="fashion"
         className="w-full h-[900px]  object-cover  object-top   md:hidden"
       />
