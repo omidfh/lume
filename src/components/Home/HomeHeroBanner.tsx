@@ -7,6 +7,7 @@ export default function HomeHeroBanner() {
     <div className="relative -mx-10 w-[calc(100%+5rem)] md:-mx-12 md:w-[calc(100%+6rem)] overflow-hidden">
       <img
         src={heroImage}
+        fetchPriority="high"
         alt="fashion"
         className="w-full h-[900px] md:h-[1200px] object-cover object-top  "
       />
